@@ -1897,6 +1897,7 @@ private constructor(
                 private val markAsPaid: JsonField<Boolean>,
                 private val memo: JsonField<String>,
                 private val netTerms: JsonField<Long>,
+                private val paymentExternalId: JsonField<String>,
                 private val requireSuccessfulPayment: JsonField<Boolean>,
                 private val additionalProperties: MutableMap<String, JsonValue>,
             ) {
@@ -1924,6 +1925,9 @@ private constructor(
                     @JsonProperty("net_terms")
                     @ExcludeMissing
                     netTerms: JsonField<Long> = JsonMissing.of(),
+                    @JsonProperty("payment_external_id")
+                    @ExcludeMissing
+                    paymentExternalId: JsonField<String> = JsonMissing.of(),
                     @JsonProperty("require_successful_payment")
                     @ExcludeMissing
                     requireSuccessfulPayment: JsonField<Boolean> = JsonMissing.of(),
@@ -1935,6 +1939,7 @@ private constructor(
                     markAsPaid,
                     memo,
                     netTerms,
+                    paymentExternalId,
                     requireSuccessfulPayment,
                     mutableMapOf(),
                 )
@@ -2006,6 +2011,16 @@ private constructor(
                  *   the server responded with an unexpected value).
                  */
                 fun netTerms(): Optional<Long> = netTerms.getOptional("net_terms")
+
+                /**
+                 * An optional external ID to associate with the payment. Only applicable when
+                 * `mark_as_paid` is true.
+                 *
+                 * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if
+                 *   the server responded with an unexpected value).
+                 */
+                fun paymentExternalId(): Optional<String> =
+                    paymentExternalId.getOptional("payment_external_id")
 
                 /**
                  * If true, the new credit block will require that the corresponding invoice is paid
@@ -2084,6 +2099,16 @@ private constructor(
                 fun _netTerms(): JsonField<Long> = netTerms
 
                 /**
+                 * Returns the raw JSON value of [paymentExternalId].
+                 *
+                 * Unlike [paymentExternalId], this method doesn't throw if the JSON field has an
+                 * unexpected type.
+                 */
+                @JsonProperty("payment_external_id")
+                @ExcludeMissing
+                fun _paymentExternalId(): JsonField<String> = paymentExternalId
+
+                /**
                  * Returns the raw JSON value of [requireSuccessfulPayment].
                  *
                  * Unlike [requireSuccessfulPayment], this method doesn't throw if the JSON field
@@ -2128,6 +2153,7 @@ private constructor(
                     private var markAsPaid: JsonField<Boolean> = JsonMissing.of()
                     private var memo: JsonField<String> = JsonMissing.of()
                     private var netTerms: JsonField<Long> = JsonMissing.of()
+                    private var paymentExternalId: JsonField<String> = JsonMissing.of()
                     private var requireSuccessfulPayment: JsonField<Boolean> = JsonMissing.of()
                     private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
@@ -2140,6 +2166,7 @@ private constructor(
                         markAsPaid = invoiceSettings.markAsPaid
                         memo = invoiceSettings.memo
                         netTerms = invoiceSettings.netTerms
+                        paymentExternalId = invoiceSettings.paymentExternalId
                         requireSuccessfulPayment = invoiceSettings.requireSuccessfulPayment
                         additionalProperties = invoiceSettings.additionalProperties.toMutableMap()
                     }
@@ -2302,6 +2329,31 @@ private constructor(
                     fun netTerms(netTerms: JsonField<Long>) = apply { this.netTerms = netTerms }
 
                     /**
+                     * An optional external ID to associate with the payment. Only applicable when
+                     * `mark_as_paid` is true.
+                     */
+                    fun paymentExternalId(paymentExternalId: String?) =
+                        paymentExternalId(JsonField.ofNullable(paymentExternalId))
+
+                    /**
+                     * Alias for calling [Builder.paymentExternalId] with
+                     * `paymentExternalId.orElse(null)`.
+                     */
+                    fun paymentExternalId(paymentExternalId: Optional<String>) =
+                        paymentExternalId(paymentExternalId.getOrNull())
+
+                    /**
+                     * Sets [Builder.paymentExternalId] to an arbitrary JSON value.
+                     *
+                     * You should usually call [Builder.paymentExternalId] with a well-typed
+                     * [String] value instead. This method is primarily for setting the field to an
+                     * undocumented or not yet supported value.
+                     */
+                    fun paymentExternalId(paymentExternalId: JsonField<String>) = apply {
+                        this.paymentExternalId = paymentExternalId
+                    }
+
+                    /**
                      * If true, the new credit block will require that the corresponding invoice is
                      * paid before it can be drawn down from.
                      */
@@ -2363,6 +2415,7 @@ private constructor(
                             markAsPaid,
                             memo,
                             netTerms,
+                            paymentExternalId,
                             requireSuccessfulPayment,
                             additionalProperties.toMutableMap(),
                         )
@@ -2392,6 +2445,7 @@ private constructor(
                     markAsPaid()
                     memo()
                     netTerms()
+                    paymentExternalId()
                     requireSuccessfulPayment()
                     validated = true
                 }
@@ -2419,6 +2473,7 @@ private constructor(
                         (if (markAsPaid.asKnown().isPresent) 1 else 0) +
                         (if (memo.asKnown().isPresent) 1 else 0) +
                         (if (netTerms.asKnown().isPresent) 1 else 0) +
+                        (if (paymentExternalId.asKnown().isPresent) 1 else 0) +
                         (if (requireSuccessfulPayment.asKnown().isPresent) 1 else 0)
 
                 /**
@@ -2877,6 +2932,7 @@ private constructor(
                         markAsPaid == other.markAsPaid &&
                         memo == other.memo &&
                         netTerms == other.netTerms &&
+                        paymentExternalId == other.paymentExternalId &&
                         requireSuccessfulPayment == other.requireSuccessfulPayment &&
                         additionalProperties == other.additionalProperties
                 }
@@ -2890,6 +2946,7 @@ private constructor(
                         markAsPaid,
                         memo,
                         netTerms,
+                        paymentExternalId,
                         requireSuccessfulPayment,
                         additionalProperties,
                     )
@@ -2898,7 +2955,7 @@ private constructor(
                 override fun hashCode(): Int = hashCode
 
                 override fun toString() =
-                    "InvoiceSettings{autoCollection=$autoCollection, customDueDate=$customDueDate, invoiceDate=$invoiceDate, itemId=$itemId, markAsPaid=$markAsPaid, memo=$memo, netTerms=$netTerms, requireSuccessfulPayment=$requireSuccessfulPayment, additionalProperties=$additionalProperties}"
+                    "InvoiceSettings{autoCollection=$autoCollection, customDueDate=$customDueDate, invoiceDate=$invoiceDate, itemId=$itemId, markAsPaid=$markAsPaid, memo=$memo, netTerms=$netTerms, paymentExternalId=$paymentExternalId, requireSuccessfulPayment=$requireSuccessfulPayment, additionalProperties=$additionalProperties}"
             }
 
             /**
