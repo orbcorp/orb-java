@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.62.0](https://github.com/orbcorp/orb-java/compare/v1.61.0...v1.62.0) (2026-12-04)
+
+
+### Features
+
+* **api:** add optional payment_external_id to add-credits invoice settings ([a678889](https://github.com/orbcorp/orb-java/commit/a67888956873cbec0088a1ec609846c5d80e5430))
+
 ## [1.61.0](https://github.com/orbcorp/orb-java/compare/v1.60.0...v1.61.0) (2026-11-25)
 
 
