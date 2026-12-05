@@ -72,8 +72,8 @@ internal class EventServiceTest {
                     .backfillId("backfill_id")
                     .addEvent(
                         EventIngestParams.Event.builder()
-                            .eventName("event_name")
-                            .idempotencyKey("idempotency_key")
+                            .eventName("x")
+                            .idempotencyKey("x")
                             .properties(
                                 EventIngestParams.Event.Properties.builder()
                                     .putAdditionalProperty("foo", JsonValue.from("bar"))

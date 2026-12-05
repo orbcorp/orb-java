@@ -16,8 +16,8 @@ internal class EventIngestParamsTest {
             .backfillId("backfill_id")
             .addEvent(
                 EventIngestParams.Event.builder()
-                    .eventName("event_name")
-                    .idempotencyKey("idempotency_key")
+                    .eventName("x")
+                    .idempotencyKey("x")
                     .properties(
                         EventIngestParams.Event.Properties.builder()
                             .putAdditionalProperty("foo", JsonValue.from("bar"))
@@ -38,8 +38,8 @@ internal class EventIngestParamsTest {
                 .backfillId("backfill_id")
                 .addEvent(
                     EventIngestParams.Event.builder()
-                        .eventName("event_name")
-                        .idempotencyKey("idempotency_key")
+                        .eventName("x")
+                        .idempotencyKey("x")
                         .properties(
                             EventIngestParams.Event.Properties.builder()
                                 .putAdditionalProperty("foo", JsonValue.from("bar"))
@@ -64,8 +64,8 @@ internal class EventIngestParamsTest {
             EventIngestParams.builder()
                 .addEvent(
                     EventIngestParams.Event.builder()
-                        .eventName("event_name")
-                        .idempotencyKey("idempotency_key")
+                        .eventName("x")
+                        .idempotencyKey("x")
                         .properties(
                             EventIngestParams.Event.Properties.builder()
                                 .putAdditionalProperty("foo", JsonValue.from("bar"))
@@ -88,8 +88,8 @@ internal class EventIngestParamsTest {
                 .backfillId("backfill_id")
                 .addEvent(
                     EventIngestParams.Event.builder()
-                        .eventName("event_name")
-                        .idempotencyKey("idempotency_key")
+                        .eventName("x")
+                        .idempotencyKey("x")
                         .properties(
                             EventIngestParams.Event.Properties.builder()
                                 .putAdditionalProperty("foo", JsonValue.from("bar"))
@@ -107,8 +107,8 @@ internal class EventIngestParamsTest {
         assertThat(body.events())
             .containsExactly(
                 EventIngestParams.Event.builder()
-                    .eventName("event_name")
-                    .idempotencyKey("idempotency_key")
+                    .eventName("x")
+                    .idempotencyKey("x")
                     .properties(
                         EventIngestParams.Event.Properties.builder()
                             .putAdditionalProperty("foo", JsonValue.from("bar"))
@@ -127,8 +127,8 @@ internal class EventIngestParamsTest {
             EventIngestParams.builder()
                 .addEvent(
                     EventIngestParams.Event.builder()
-                        .eventName("event_name")
-                        .idempotencyKey("idempotency_key")
+                        .eventName("x")
+                        .idempotencyKey("x")
                         .properties(
                             EventIngestParams.Event.Properties.builder()
                                 .putAdditionalProperty("foo", JsonValue.from("bar"))
@@ -144,8 +144,8 @@ internal class EventIngestParamsTest {
         assertThat(body.events())
             .containsExactly(
                 EventIngestParams.Event.builder()
-                    .eventName("event_name")
-                    .idempotencyKey("idempotency_key")
+                    .eventName("x")
+                    .idempotencyKey("x")
                     .properties(
                         EventIngestParams.Event.Properties.builder()
                             .putAdditionalProperty("foo", JsonValue.from("bar"))

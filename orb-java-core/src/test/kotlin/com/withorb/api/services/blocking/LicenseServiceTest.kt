@@ -27,7 +27,7 @@ internal class LicenseServiceTest {
         val license =
             licenseService.create(
                 LicenseCreateParams.builder()
-                    .externalLicenseId("external_license_id")
+                    .externalLicenseId("x")
                     .licenseTypeId("license_type_id")
                     .subscriptionId("subscription_id")
                     .endDate(LocalDate.parse("2026-01-27"))

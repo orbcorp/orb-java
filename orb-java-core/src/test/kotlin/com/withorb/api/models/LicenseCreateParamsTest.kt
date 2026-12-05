@@ -11,7 +11,7 @@ internal class LicenseCreateParamsTest {
     @Test
     fun create() {
         LicenseCreateParams.builder()
-            .externalLicenseId("external_license_id")
+            .externalLicenseId("x")
             .licenseTypeId("license_type_id")
             .subscriptionId("subscription_id")
             .endDate(LocalDate.parse("2026-01-27"))
@@ -23,7 +23,7 @@ internal class LicenseCreateParamsTest {
     fun body() {
         val params =
             LicenseCreateParams.builder()
-                .externalLicenseId("external_license_id")
+                .externalLicenseId("x")
                 .licenseTypeId("license_type_id")
                 .subscriptionId("subscription_id")
                 .endDate(LocalDate.parse("2026-01-27"))
@@ -32,7 +32,7 @@ internal class LicenseCreateParamsTest {
 
         val body = params._body()
 
-        assertThat(body.externalLicenseId()).isEqualTo("external_license_id")
+        assertThat(body.externalLicenseId()).isEqualTo("x")
         assertThat(body.licenseTypeId()).isEqualTo("license_type_id")
         assertThat(body.subscriptionId()).isEqualTo("subscription_id")
         assertThat(body.endDate()).contains(LocalDate.parse("2026-01-27"))
@@ -43,14 +43,14 @@ internal class LicenseCreateParamsTest {
     fun bodyWithoutOptionalFields() {
         val params =
             LicenseCreateParams.builder()
-                .externalLicenseId("external_license_id")
+                .externalLicenseId("x")
                 .licenseTypeId("license_type_id")
                 .subscriptionId("subscription_id")
                 .build()
 
         val body = params._body()
 
-        assertThat(body.externalLicenseId()).isEqualTo("external_license_id")
+        assertThat(body.externalLicenseId()).isEqualTo("x")
         assertThat(body.licenseTypeId()).isEqualTo("license_type_id")
         assertThat(body.subscriptionId()).isEqualTo("subscription_id")
     }
