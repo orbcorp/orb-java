@@ -16,6 +16,8 @@ import com.withorb.api.core.http.HttpResponseFor
 import com.withorb.api.core.http.json
 import com.withorb.api.core.http.parseable
 import com.withorb.api.core.prepareAsync
+import com.withorb.api.models.LicenseBulkSetStateParams
+import com.withorb.api.models.LicenseBulkSetStateResponse
 import com.withorb.api.models.LicenseCreateParams
 import com.withorb.api.models.LicenseCreateResponse
 import com.withorb.api.models.LicenseDeactivateParams
@@ -77,6 +79,13 @@ class LicenseServiceAsyncImpl internal constructor(private val clientOptions: Cl
     ): CompletableFuture<LicenseListPageAsync> =
         // get /licenses
         withRawResponse().list(params, requestOptions).thenApply { it.parse() }
+
+    override fun bulkSetState(
+        params: LicenseBulkSetStateParams,
+        requestOptions: RequestOptions,
+    ): CompletableFuture<LicenseBulkSetStateResponse> =
+        // post /licenses/bulk
+        withRawResponse().bulkSetState(params, requestOptions).thenApply { it.parse() }
 
     override fun deactivate(
         params: LicenseDeactivateParams,
@@ -215,6 +224,37 @@ class LicenseServiceAsyncImpl internal constructor(private val clientOptions: Cl
                                     .params(params)
                                     .response(it)
                                     .build()
+                            }
+                    }
+                }
+        }
+
+        private val bulkSetStateHandler: Handler<LicenseBulkSetStateResponse> =
+            jsonHandler<LicenseBulkSetStateResponse>(clientOptions.jsonMapper)
+
+        override fun bulkSetState(
+            params: LicenseBulkSetStateParams,
+            requestOptions: RequestOptions,
+        ): CompletableFuture<HttpResponseFor<LicenseBulkSetStateResponse>> {
+            val request =
+                HttpRequest.builder()
+                    .method(HttpMethod.POST)
+                    .baseUrl(clientOptions.baseUrl())
+                    .addPathSegments("licenses", "bulk")
+                    .body(json(clientOptions.jsonMapper, params._body()))
+                    .build()
+                    .prepareAsync(clientOptions, params)
+            val requestOptions = requestOptions.applyDefaults(RequestOptions.from(clientOptions))
+            return request
+                .thenComposeAsync { clientOptions.httpClient.executeAsync(it, requestOptions) }
+                .thenApply { response ->
+                    errorHandler.handle(response).parseable {
+                        response
+                            .use { bulkSetStateHandler.handle(it) }
+                            .also {
+                                if (requestOptions.responseValidation!!) {
+                                    it.validate()
+                                }
                             }
                     }
                 }

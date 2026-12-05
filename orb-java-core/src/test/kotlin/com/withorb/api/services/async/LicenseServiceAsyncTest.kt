@@ -4,6 +4,7 @@ package com.withorb.api.services.async
 
 import com.withorb.api.TestServerExtension
 import com.withorb.api.client.okhttp.OrbOkHttpClientAsync
+import com.withorb.api.models.LicenseBulkSetStateParams
 import com.withorb.api.models.LicenseCreateParams
 import com.withorb.api.models.LicenseDeactivateParams
 import com.withorb.api.models.LicenseListParams
@@ -70,6 +71,34 @@ internal class LicenseServiceAsyncTest {
 
         val page = pageFuture.get()
         page.response().validate()
+    }
+
+    @Test
+    fun bulkSetState() {
+        val client =
+            OrbOkHttpClientAsync.builder()
+                .baseUrl(TestServerExtension.BASE_URL)
+                .apiKey("My API Key")
+                .build()
+        val licenseServiceAsync = client.licenses()
+
+        val responseFuture =
+            licenseServiceAsync.bulkSetState(
+                LicenseBulkSetStateParams.builder()
+                    .addOperation(
+                        LicenseBulkSetStateParams.Operation.builder()
+                            .active(true)
+                            .externalLicenseId("x")
+                            .licenseTypeId("license_type_id")
+                            .date(LocalDate.parse("2026-01-27"))
+                            .build()
+                    )
+                    .subscriptionId("subscription_id")
+                    .build()
+            )
+
+        val response = responseFuture.get()
+        response.validate()
     }
 
     @Test

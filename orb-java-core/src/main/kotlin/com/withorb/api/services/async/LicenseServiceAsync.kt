@@ -5,6 +5,8 @@ package com.withorb.api.services.async
 import com.withorb.api.core.ClientOptions
 import com.withorb.api.core.RequestOptions
 import com.withorb.api.core.http.HttpResponseFor
+import com.withorb.api.models.LicenseBulkSetStateParams
+import com.withorb.api.models.LicenseBulkSetStateResponse
 import com.withorb.api.models.LicenseCreateParams
 import com.withorb.api.models.LicenseCreateResponse
 import com.withorb.api.models.LicenseDeactivateParams
@@ -99,6 +101,29 @@ interface LicenseServiceAsync {
         params: LicenseListParams,
         requestOptions: RequestOptions = RequestOptions.none(),
     ): CompletableFuture<LicenseListPageAsync>
+
+    /**
+     * This endpoint sets many licenses on a subscription active or inactive in one request, 100 at
+     * most by default.
+     *
+     * Each operation names a license and the state it should end up in. A license already in that
+     * state is left `unchanged`, so a request can be repeated safely. The request is all or
+     * nothing: if any operation is invalid, nothing is written and the error lists every invalid
+     * operation.
+     *
+     * Setting a license's state replaces what was scheduled for it. Activating cancels later
+     * licenses scheduled for the same external id, and deactivating cancels the ones that would
+     * start on or after the deactivation date.
+     */
+    fun bulkSetState(
+        params: LicenseBulkSetStateParams
+    ): CompletableFuture<LicenseBulkSetStateResponse> = bulkSetState(params, RequestOptions.none())
+
+    /** @see bulkSetState */
+    fun bulkSetState(
+        params: LicenseBulkSetStateParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): CompletableFuture<LicenseBulkSetStateResponse>
 
     /**
      * This endpoint is used to deactivate an existing license.
@@ -262,6 +287,21 @@ interface LicenseServiceAsync {
             params: LicenseListParams,
             requestOptions: RequestOptions = RequestOptions.none(),
         ): CompletableFuture<HttpResponseFor<LicenseListPageAsync>>
+
+        /**
+         * Returns a raw HTTP response for `post /licenses/bulk`, but is otherwise the same as
+         * [LicenseServiceAsync.bulkSetState].
+         */
+        fun bulkSetState(
+            params: LicenseBulkSetStateParams
+        ): CompletableFuture<HttpResponseFor<LicenseBulkSetStateResponse>> =
+            bulkSetState(params, RequestOptions.none())
+
+        /** @see bulkSetState */
+        fun bulkSetState(
+            params: LicenseBulkSetStateParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): CompletableFuture<HttpResponseFor<LicenseBulkSetStateResponse>>
 
         /**
          * Returns a raw HTTP response for `post /licenses/{license_id}/deactivate`, but is
