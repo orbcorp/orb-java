@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.63.0](https://github.com/orbcorp/orb-java/compare/v1.62.0...v1.63.0) (2026-12-06)
+
+
+### Features
+
+* **api:** add bulk endpoint to set license states active or inactive ([8e2d5ba](https://github.com/orbcorp/orb-java/commit/8e2d5ba80eb2060c668e74e57229e2bfc14c5af4))
+* **api:** api update ([8e2d5ba](https://github.com/orbcorp/orb-java/commit/8e2d5ba80eb2060c668e74e57229e2bfc14c5af4))
+
 ## [1.62.0](https://github.com/orbcorp/orb-java/compare/v1.61.0...v1.62.0) (2026-12-04)
 
 
