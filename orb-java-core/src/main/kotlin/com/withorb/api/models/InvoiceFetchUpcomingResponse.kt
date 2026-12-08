@@ -45,6 +45,7 @@ private constructor(
     private val customer: JsonField<CustomerMinified>,
     private val customerBalanceTransactions: JsonField<List<CustomerBalanceTransaction>>,
     private val customerTaxId: JsonField<CustomerTaxId>,
+    private val customerTaxIds: JsonField<List<CustomerTaxId>>,
     private val discount: JsonValue,
     private val discounts: JsonField<List<InvoiceLevelDiscount>>,
     private val dueDate: JsonField<OffsetDateTime>,
@@ -112,6 +113,9 @@ private constructor(
         @JsonProperty("customer_tax_id")
         @ExcludeMissing
         customerTaxId: JsonField<CustomerTaxId> = JsonMissing.of(),
+        @JsonProperty("customer_tax_ids")
+        @ExcludeMissing
+        customerTaxIds: JsonField<List<CustomerTaxId>> = JsonMissing.of(),
         @JsonProperty("discount") @ExcludeMissing discount: JsonValue = JsonMissing.of(),
         @JsonProperty("discounts")
         @ExcludeMissing
@@ -213,6 +217,7 @@ private constructor(
         customer,
         customerBalanceTransactions,
         customerTaxId,
+        customerTaxIds,
         discount,
         discounts,
         dueDate,
@@ -478,6 +483,14 @@ private constructor(
      *   responded with an unexpected value).
      */
     fun customerTaxId(): Optional<CustomerTaxId> = customerTaxId.getOptional("customer_tax_id")
+
+    /**
+     * Every customer tax ID on the invoice. `customer_tax_id` is the first of these by code.
+     *
+     * @throws OrbInvalidDataException if the JSON field has an unexpected type or is unexpectedly
+     *   missing or null (e.g. if the server responded with an unexpected value).
+     */
+    fun customerTaxIds(): List<CustomerTaxId> = customerTaxIds.getRequired("customer_tax_ids")
 
     /**
      * This field is deprecated in favor of `discounts`. If a `discounts` list is provided, the
@@ -872,6 +885,15 @@ private constructor(
     fun _customerTaxId(): JsonField<CustomerTaxId> = customerTaxId
 
     /**
+     * Returns the raw JSON value of [customerTaxIds].
+     *
+     * Unlike [customerTaxIds], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("customer_tax_ids")
+    @ExcludeMissing
+    fun _customerTaxIds(): JsonField<List<CustomerTaxId>> = customerTaxIds
+
+    /**
      * Returns the raw JSON value of [discounts].
      *
      * Unlike [discounts], this method doesn't throw if the JSON field has an unexpected type.
@@ -1191,6 +1213,7 @@ private constructor(
          * .customer()
          * .customerBalanceTransactions()
          * .customerTaxId()
+         * .customerTaxIds()
          * .discount()
          * .discounts()
          * .dueDate()
@@ -1247,6 +1270,7 @@ private constructor(
             JsonField<MutableList<CustomerBalanceTransaction>>? =
             null
         private var customerTaxId: JsonField<CustomerTaxId>? = null
+        private var customerTaxIds: JsonField<MutableList<CustomerTaxId>>? = null
         private var discount: JsonValue? = null
         private var discounts: JsonField<MutableList<InvoiceLevelDiscount>>? = null
         private var dueDate: JsonField<OffsetDateTime>? = null
@@ -1298,6 +1322,7 @@ private constructor(
             customerBalanceTransactions =
                 invoiceFetchUpcomingResponse.customerBalanceTransactions.map { it.toMutableList() }
             customerTaxId = invoiceFetchUpcomingResponse.customerTaxId
+            customerTaxIds = invoiceFetchUpcomingResponse.customerTaxIds.map { it.toMutableList() }
             discount = invoiceFetchUpcomingResponse.discount
             discounts = invoiceFetchUpcomingResponse.discounts.map { it.toMutableList() }
             dueDate = invoiceFetchUpcomingResponse.dueDate
@@ -1672,6 +1697,35 @@ private constructor(
          */
         fun customerTaxId(customerTaxId: JsonField<CustomerTaxId>) = apply {
             this.customerTaxId = customerTaxId
+        }
+
+        /**
+         * Every customer tax ID on the invoice. `customer_tax_id` is the first of these by code.
+         */
+        fun customerTaxIds(customerTaxIds: List<CustomerTaxId>) =
+            customerTaxIds(JsonField.of(customerTaxIds))
+
+        /**
+         * Sets [Builder.customerTaxIds] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.customerTaxIds] with a well-typed `List<CustomerTaxId>`
+         * value instead. This method is primarily for setting the field to an undocumented or not
+         * yet supported value.
+         */
+        fun customerTaxIds(customerTaxIds: JsonField<List<CustomerTaxId>>) = apply {
+            this.customerTaxIds = customerTaxIds.map { it.toMutableList() }
+        }
+
+        /**
+         * Adds a single [CustomerTaxId] to [customerTaxIds].
+         *
+         * @throws IllegalStateException if the field was previously set to a non-list.
+         */
+        fun addCustomerTaxId(customerTaxId: CustomerTaxId) = apply {
+            customerTaxIds =
+                (customerTaxIds ?: JsonField.of(mutableListOf())).also {
+                    checkKnown("customerTaxIds", it).add(customerTaxId)
+                }
         }
 
         /**
@@ -2414,6 +2468,7 @@ private constructor(
          * .customer()
          * .customerBalanceTransactions()
          * .customerTaxId()
+         * .customerTaxIds()
          * .discount()
          * .discounts()
          * .dueDate()
@@ -2468,6 +2523,7 @@ private constructor(
                     it.toImmutable()
                 },
                 checkRequired("customerTaxId", customerTaxId),
+                checkRequired("customerTaxIds", customerTaxIds).map { it.toImmutable() },
                 checkRequired("discount", discount),
                 checkRequired("discounts", discounts).map { it.toImmutable() },
                 checkRequired("dueDate", dueDate),
@@ -2533,6 +2589,7 @@ private constructor(
         customer().validate()
         customerBalanceTransactions().forEach { it.validate() }
         customerTaxId().ifPresent { it.validate() }
+        customerTaxIds().forEach { it.validate() }
         discounts().forEach { it.validate() }
         dueDate()
         eligibleToIssueAt()
@@ -2597,6 +2654,7 @@ private constructor(
             (customerBalanceTransactions.asKnown().getOrNull()?.sumOf { it.validity().toInt() }
                 ?: 0) +
             (customerTaxId.asKnown().getOrNull()?.validity() ?: 0) +
+            (customerTaxIds.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
             (discounts.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
             (if (dueDate.asKnown().isPresent) 1 else 0) +
             (if (eligibleToIssueAt.asKnown().isPresent) 1 else 0) +
@@ -8680,6 +8738,7 @@ private constructor(
             customer == other.customer &&
             customerBalanceTransactions == other.customerBalanceTransactions &&
             customerTaxId == other.customerTaxId &&
+            customerTaxIds == other.customerTaxIds &&
             discount == other.discount &&
             discounts == other.discounts &&
             dueDate == other.dueDate &&
@@ -8731,6 +8790,7 @@ private constructor(
             customer,
             customerBalanceTransactions,
             customerTaxId,
+            customerTaxIds,
             discount,
             discounts,
             dueDate,
@@ -8773,5 +8833,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "InvoiceFetchUpcomingResponse{id=$id, amountDue=$amountDue, autoCollection=$autoCollection, billingAddress=$billingAddress, billingEntityId=$billingEntityId, createdAt=$createdAt, creditNotes=$creditNotes, currency=$currency, customer=$customer, customerBalanceTransactions=$customerBalanceTransactions, customerTaxId=$customerTaxId, discount=$discount, discounts=$discounts, dueDate=$dueDate, eligibleToIssueAt=$eligibleToIssueAt, hiddenLineItemCount=$hiddenLineItemCount, hostedInvoiceUrl=$hostedInvoiceUrl, invoiceNumber=$invoiceNumber, invoicePdf=$invoicePdf, invoiceSource=$invoiceSource, issueFailedAt=$issueFailedAt, issuedAt=$issuedAt, lineItems=$lineItems, maximum=$maximum, maximumAmount=$maximumAmount, memo=$memo, metadata=$metadata, minimum=$minimum, minimumAmount=$minimumAmount, paidAt=$paidAt, paymentAttempts=$paymentAttempts, paymentFailedAt=$paymentFailedAt, paymentReceivedAt=$paymentReceivedAt, paymentStartedAt=$paymentStartedAt, scheduledIssueAt=$scheduledIssueAt, servicePeriodEnd=$servicePeriodEnd, servicePeriodStart=$servicePeriodStart, shippingAddress=$shippingAddress, status=$status, subscription=$subscription, subtotal=$subtotal, syncFailedAt=$syncFailedAt, targetDate=$targetDate, total=$total, voidedAt=$voidedAt, willAutoIssue=$willAutoIssue, additionalProperties=$additionalProperties}"
+        "InvoiceFetchUpcomingResponse{id=$id, amountDue=$amountDue, autoCollection=$autoCollection, billingAddress=$billingAddress, billingEntityId=$billingEntityId, createdAt=$createdAt, creditNotes=$creditNotes, currency=$currency, customer=$customer, customerBalanceTransactions=$customerBalanceTransactions, customerTaxId=$customerTaxId, customerTaxIds=$customerTaxIds, discount=$discount, discounts=$discounts, dueDate=$dueDate, eligibleToIssueAt=$eligibleToIssueAt, hiddenLineItemCount=$hiddenLineItemCount, hostedInvoiceUrl=$hostedInvoiceUrl, invoiceNumber=$invoiceNumber, invoicePdf=$invoicePdf, invoiceSource=$invoiceSource, issueFailedAt=$issueFailedAt, issuedAt=$issuedAt, lineItems=$lineItems, maximum=$maximum, maximumAmount=$maximumAmount, memo=$memo, metadata=$metadata, minimum=$minimum, minimumAmount=$minimumAmount, paidAt=$paidAt, paymentAttempts=$paymentAttempts, paymentFailedAt=$paymentFailedAt, paymentReceivedAt=$paymentReceivedAt, paymentStartedAt=$paymentStartedAt, scheduledIssueAt=$scheduledIssueAt, servicePeriodEnd=$servicePeriodEnd, servicePeriodStart=$servicePeriodStart, shippingAddress=$shippingAddress, status=$status, subscription=$subscription, subtotal=$subtotal, syncFailedAt=$syncFailedAt, targetDate=$targetDate, total=$total, voidedAt=$voidedAt, willAutoIssue=$willAutoIssue, additionalProperties=$additionalProperties}"
 }

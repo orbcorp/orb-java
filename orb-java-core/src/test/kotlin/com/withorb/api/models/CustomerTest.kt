@@ -78,6 +78,13 @@ internal class CustomerTest {
                         .value("value")
                         .build()
                 )
+                .addTaxId(
+                    CustomerTaxId.builder()
+                        .country(CustomerTaxId.Country.AD)
+                        .type(CustomerTaxId.Type.AD_NRT)
+                        .value("value")
+                        .build()
+                )
                 .timezone("timezone")
                 .accountingSyncConfiguration(
                     Customer.AccountingSyncConfiguration.builder()
@@ -194,6 +201,14 @@ internal class CustomerTest {
                     .value("value")
                     .build()
             )
+        assertThat(customer.taxIds())
+            .containsExactly(
+                CustomerTaxId.builder()
+                    .country(CustomerTaxId.Country.AD)
+                    .type(CustomerTaxId.Type.AD_NRT)
+                    .value("value")
+                    .build()
+            )
         assertThat(customer.timezone()).isEqualTo("timezone")
         assertThat(customer.accountingSyncConfiguration())
             .contains(
@@ -304,6 +319,13 @@ internal class CustomerTest {
                         .build()
                 )
                 .taxId(
+                    CustomerTaxId.builder()
+                        .country(CustomerTaxId.Country.AD)
+                        .type(CustomerTaxId.Type.AD_NRT)
+                        .value("value")
+                        .build()
+                )
+                .addTaxId(
                     CustomerTaxId.builder()
                         .country(CustomerTaxId.Country.AD)
                         .type(CustomerTaxId.Type.AD_NRT)

@@ -11,6 +11,7 @@ import com.withorb.api.core.ExcludeMissing
 import com.withorb.api.core.JsonField
 import com.withorb.api.core.JsonMissing
 import com.withorb.api.core.JsonValue
+import com.withorb.api.core.checkKnown
 import com.withorb.api.core.checkRequired
 import com.withorb.api.core.toImmutable
 import com.withorb.api.errors.OrbInvalidDataException
@@ -716,6 +717,7 @@ private constructor(
             private val paymentProviderId: JsonField<String>,
             private val shippingAddress: JsonField<Address>,
             private val taxId: JsonField<CustomerTaxId>,
+            private val taxIds: JsonField<List<CustomerTaxId>>,
             private val additionalProperties: MutableMap<String, JsonValue>,
         ) {
 
@@ -756,6 +758,9 @@ private constructor(
                 @JsonProperty("tax_id")
                 @ExcludeMissing
                 taxId: JsonField<CustomerTaxId> = JsonMissing.of(),
+                @JsonProperty("tax_ids")
+                @ExcludeMissing
+                taxIds: JsonField<List<CustomerTaxId>> = JsonMissing.of(),
             ) : this(
                 autoCollection,
                 billingAddress,
@@ -770,6 +775,7 @@ private constructor(
                 paymentProviderId,
                 shippingAddress,
                 taxId,
+                taxIds,
                 mutableMapOf(),
             )
 
@@ -1008,6 +1014,12 @@ private constructor(
             fun taxId(): Optional<CustomerTaxId> = taxId.getOptional("tax_id")
 
             /**
+             * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the
+             *   server responded with an unexpected value).
+             */
+            fun taxIds(): Optional<List<CustomerTaxId>> = taxIds.getOptional("tax_ids")
+
+            /**
              * Returns the raw JSON value of [autoCollection].
              *
              * Unlike [autoCollection], this method doesn't throw if the JSON field has an
@@ -1128,6 +1140,15 @@ private constructor(
              */
             @JsonProperty("tax_id") @ExcludeMissing fun _taxId(): JsonField<CustomerTaxId> = taxId
 
+            /**
+             * Returns the raw JSON value of [taxIds].
+             *
+             * Unlike [taxIds], this method doesn't throw if the JSON field has an unexpected type.
+             */
+            @JsonProperty("tax_ids")
+            @ExcludeMissing
+            fun _taxIds(): JsonField<List<CustomerTaxId>> = taxIds
+
             @JsonAnySetter
             private fun putAdditionalProperty(key: String, value: JsonValue) {
                 additionalProperties.put(key, value)
@@ -1164,6 +1185,7 @@ private constructor(
                 private var paymentProviderId: JsonField<String> = JsonMissing.of()
                 private var shippingAddress: JsonField<Address> = JsonMissing.of()
                 private var taxId: JsonField<CustomerTaxId> = JsonMissing.of()
+                private var taxIds: JsonField<MutableList<CustomerTaxId>>? = null
                 private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
                 @JvmSynthetic
@@ -1181,6 +1203,7 @@ private constructor(
                     paymentProviderId = previousAttributes.paymentProviderId
                     shippingAddress = previousAttributes.shippingAddress
                     taxId = previousAttributes.taxId
+                    taxIds = previousAttributes.taxIds.map { it.toMutableList() }
                     additionalProperties = previousAttributes.additionalProperties.toMutableMap()
                 }
 
@@ -1587,6 +1610,34 @@ private constructor(
                  */
                 fun taxId(taxId: JsonField<CustomerTaxId>) = apply { this.taxId = taxId }
 
+                fun taxIds(taxIds: List<CustomerTaxId>?) = taxIds(JsonField.ofNullable(taxIds))
+
+                /** Alias for calling [Builder.taxIds] with `taxIds.orElse(null)`. */
+                fun taxIds(taxIds: Optional<List<CustomerTaxId>>) = taxIds(taxIds.getOrNull())
+
+                /**
+                 * Sets [Builder.taxIds] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.taxIds] with a well-typed `List<CustomerTaxId>`
+                 * value instead. This method is primarily for setting the field to an undocumented
+                 * or not yet supported value.
+                 */
+                fun taxIds(taxIds: JsonField<List<CustomerTaxId>>) = apply {
+                    this.taxIds = taxIds.map { it.toMutableList() }
+                }
+
+                /**
+                 * Adds a single [CustomerTaxId] to [taxIds].
+                 *
+                 * @throws IllegalStateException if the field was previously set to a non-list.
+                 */
+                fun addTaxId(taxId: CustomerTaxId) = apply {
+                    taxIds =
+                        (taxIds ?: JsonField.of(mutableListOf())).also {
+                            checkKnown("taxIds", it).add(taxId)
+                        }
+                }
+
                 fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
                     this.additionalProperties.clear()
                     putAllAdditionalProperties(additionalProperties)
@@ -1629,6 +1680,7 @@ private constructor(
                         paymentProviderId,
                         shippingAddress,
                         taxId,
+                        (taxIds ?: JsonMissing.of()).map { it.toImmutable() },
                         additionalProperties.toMutableMap(),
                     )
             }
@@ -1663,6 +1715,7 @@ private constructor(
                 paymentProviderId()
                 shippingAddress().ifPresent { it.validate() }
                 taxId().ifPresent { it.validate() }
+                taxIds().ifPresent { it.forEach { it.validate() } }
                 validated = true
             }
 
@@ -1694,7 +1747,8 @@ private constructor(
                     (if (paymentProvider.asKnown().isPresent) 1 else 0) +
                     (if (paymentProviderId.asKnown().isPresent) 1 else 0) +
                     (shippingAddress.asKnown().getOrNull()?.validity() ?: 0) +
-                    (taxId.asKnown().getOrNull()?.validity() ?: 0)
+                    (taxId.asKnown().getOrNull()?.validity() ?: 0) +
+                    (taxIds.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0)
 
             class Metadata
             @JsonCreator
@@ -1829,6 +1883,7 @@ private constructor(
                     paymentProviderId == other.paymentProviderId &&
                     shippingAddress == other.shippingAddress &&
                     taxId == other.taxId &&
+                    taxIds == other.taxIds &&
                     additionalProperties == other.additionalProperties
             }
 
@@ -1847,6 +1902,7 @@ private constructor(
                     paymentProviderId,
                     shippingAddress,
                     taxId,
+                    taxIds,
                     additionalProperties,
                 )
             }
@@ -1854,7 +1910,7 @@ private constructor(
             override fun hashCode(): Int = hashCode
 
             override fun toString() =
-                "PreviousAttributes{autoCollection=$autoCollection, billingAddress=$billingAddress, billingEntityId=$billingEntityId, defaultPaymentMethodId=$defaultPaymentMethodId, email=$email, emailDelivery=$emailDelivery, externalCustomerId=$externalCustomerId, metadata=$metadata, name=$name, paymentProvider=$paymentProvider, paymentProviderId=$paymentProviderId, shippingAddress=$shippingAddress, taxId=$taxId, additionalProperties=$additionalProperties}"
+                "PreviousAttributes{autoCollection=$autoCollection, billingAddress=$billingAddress, billingEntityId=$billingEntityId, defaultPaymentMethodId=$defaultPaymentMethodId, email=$email, emailDelivery=$emailDelivery, externalCustomerId=$externalCustomerId, metadata=$metadata, name=$name, paymentProvider=$paymentProvider, paymentProviderId=$paymentProviderId, shippingAddress=$shippingAddress, taxId=$taxId, taxIds=$taxIds, additionalProperties=$additionalProperties}"
         }
 
         override fun equals(other: Any?): Boolean {

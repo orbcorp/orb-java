@@ -106,6 +106,13 @@ internal class SalesOrderAccountingSyncFailedWebhookEventTest {
                                 .value("value")
                                 .build()
                         )
+                        .addCustomerTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
                         .discount(JsonValue.from(mapOf<String, Any>()))
                         .addDiscount(
                             PercentageDiscount.builder()
@@ -542,6 +549,13 @@ internal class SalesOrderAccountingSyncFailedWebhookEventTest {
                             .value("value")
                             .build()
                     )
+                    .addCustomerTaxId(
+                        CustomerTaxId.builder()
+                            .country(CustomerTaxId.Country.AD)
+                            .type(CustomerTaxId.Type.AD_NRT)
+                            .value("value")
+                            .build()
+                    )
                     .discount(JsonValue.from(mapOf<String, Any>()))
                     .addDiscount(
                         PercentageDiscount.builder()
@@ -967,6 +981,13 @@ internal class SalesOrderAccountingSyncFailedWebhookEventTest {
                                 .build()
                         )
                         .customerTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
+                        .addCustomerTaxId(
                             CustomerTaxId.builder()
                                 .country(CustomerTaxId.Country.AD)
                                 .type(CustomerTaxId.Type.AD_NRT)

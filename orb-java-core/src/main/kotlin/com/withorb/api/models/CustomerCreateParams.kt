@@ -367,6 +367,15 @@ private constructor(
     fun taxId(): Optional<CustomerTaxId> = body.taxId()
 
     /**
+     * Every tax ID for a customer that holds more than one, for example a federal and a provincial
+     * registration. Replaces all of the customer's tax IDs when sent; can't be sent with `tax_id`.
+     *
+     * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the server
+     *   responded with an unexpected value).
+     */
+    fun taxIds(): Optional<List<CustomerTaxId>> = body.taxIds()
+
+    /**
      * A timezone identifier from the IANA timezone database, such as `"America/Los_Angeles"`. This
      * defaults to your account's timezone if not set. This cannot be changed after customer
      * creation.
@@ -524,6 +533,13 @@ private constructor(
      * Unlike [taxId], this method doesn't throw if the JSON field has an unexpected type.
      */
     fun _taxId(): JsonField<CustomerTaxId> = body._taxId()
+
+    /**
+     * Returns the raw JSON value of [taxIds].
+     *
+     * Unlike [taxIds], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    fun _taxIds(): JsonField<List<CustomerTaxId>> = body._taxIds()
 
     /**
      * Returns the raw JSON value of [timezone].
@@ -1268,6 +1284,32 @@ private constructor(
         fun taxId(taxId: JsonField<CustomerTaxId>) = apply { body.taxId(taxId) }
 
         /**
+         * Every tax ID for a customer that holds more than one, for example a federal and a
+         * provincial registration. Replaces all of the customer's tax IDs when sent; can't be sent
+         * with `tax_id`.
+         */
+        fun taxIds(taxIds: List<CustomerTaxId>?) = apply { body.taxIds(taxIds) }
+
+        /** Alias for calling [Builder.taxIds] with `taxIds.orElse(null)`. */
+        fun taxIds(taxIds: Optional<List<CustomerTaxId>>) = taxIds(taxIds.getOrNull())
+
+        /**
+         * Sets [Builder.taxIds] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.taxIds] with a well-typed `List<CustomerTaxId>` value
+         * instead. This method is primarily for setting the field to an undocumented or not yet
+         * supported value.
+         */
+        fun taxIds(taxIds: JsonField<List<CustomerTaxId>>) = apply { body.taxIds(taxIds) }
+
+        /**
+         * Adds a single [CustomerTaxId] to [taxIds].
+         *
+         * @throws IllegalStateException if the field was previously set to a non-list.
+         */
+        fun addTaxId(taxId: CustomerTaxId) = apply { body.addTaxId(taxId) }
+
+        /**
          * A timezone identifier from the IANA timezone database, such as `"America/Los_Angeles"`.
          * This defaults to your account's timezone if not set. This cannot be changed after
          * customer creation.
@@ -1452,6 +1494,7 @@ private constructor(
         private val shippingAddress: JsonField<AddressInput>,
         private val taxConfiguration: JsonField<TaxConfiguration>,
         private val taxId: JsonField<CustomerTaxId>,
+        private val taxIds: JsonField<List<CustomerTaxId>>,
         private val timezone: JsonField<String>,
         private val additionalProperties: MutableMap<String, JsonValue>,
     ) {
@@ -1515,6 +1558,9 @@ private constructor(
             @JsonProperty("tax_id")
             @ExcludeMissing
             taxId: JsonField<CustomerTaxId> = JsonMissing.of(),
+            @JsonProperty("tax_ids")
+            @ExcludeMissing
+            taxIds: JsonField<List<CustomerTaxId>> = JsonMissing.of(),
             @JsonProperty("timezone") @ExcludeMissing timezone: JsonField<String> = JsonMissing.of(),
         ) : this(
             email,
@@ -1537,6 +1583,7 @@ private constructor(
             shippingAddress,
             taxConfiguration,
             taxId,
+            taxIds,
             timezone,
             mutableMapOf(),
         )
@@ -1863,6 +1910,16 @@ private constructor(
         fun taxId(): Optional<CustomerTaxId> = taxId.getOptional("tax_id")
 
         /**
+         * Every tax ID for a customer that holds more than one, for example a federal and a
+         * provincial registration. Replaces all of the customer's tax IDs when sent; can't be sent
+         * with `tax_id`.
+         *
+         * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the
+         *   server responded with an unexpected value).
+         */
+        fun taxIds(): Optional<List<CustomerTaxId>> = taxIds.getOptional("tax_ids")
+
+        /**
          * A timezone identifier from the IANA timezone database, such as `"America/Los_Angeles"`.
          * This defaults to your account's timezone if not set. This cannot be changed after
          * customer creation.
@@ -2058,6 +2115,15 @@ private constructor(
         @JsonProperty("tax_id") @ExcludeMissing fun _taxId(): JsonField<CustomerTaxId> = taxId
 
         /**
+         * Returns the raw JSON value of [taxIds].
+         *
+         * Unlike [taxIds], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("tax_ids")
+        @ExcludeMissing
+        fun _taxIds(): JsonField<List<CustomerTaxId>> = taxIds
+
+        /**
          * Returns the raw JSON value of [timezone].
          *
          * Unlike [timezone], this method doesn't throw if the JSON field has an unexpected type.
@@ -2115,6 +2181,7 @@ private constructor(
             private var shippingAddress: JsonField<AddressInput> = JsonMissing.of()
             private var taxConfiguration: JsonField<TaxConfiguration> = JsonMissing.of()
             private var taxId: JsonField<CustomerTaxId> = JsonMissing.of()
+            private var taxIds: JsonField<MutableList<CustomerTaxId>>? = null
             private var timezone: JsonField<String> = JsonMissing.of()
             private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
@@ -2140,6 +2207,7 @@ private constructor(
                 shippingAddress = body.shippingAddress
                 taxConfiguration = body.taxConfiguration
                 taxId = body.taxId
+                taxIds = body.taxIds.map { it.toMutableList() }
                 timezone = body.timezone
                 additionalProperties = body.additionalProperties.toMutableMap()
             }
@@ -2843,6 +2911,39 @@ private constructor(
             fun taxId(taxId: JsonField<CustomerTaxId>) = apply { this.taxId = taxId }
 
             /**
+             * Every tax ID for a customer that holds more than one, for example a federal and a
+             * provincial registration. Replaces all of the customer's tax IDs when sent; can't be
+             * sent with `tax_id`.
+             */
+            fun taxIds(taxIds: List<CustomerTaxId>?) = taxIds(JsonField.ofNullable(taxIds))
+
+            /** Alias for calling [Builder.taxIds] with `taxIds.orElse(null)`. */
+            fun taxIds(taxIds: Optional<List<CustomerTaxId>>) = taxIds(taxIds.getOrNull())
+
+            /**
+             * Sets [Builder.taxIds] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.taxIds] with a well-typed `List<CustomerTaxId>`
+             * value instead. This method is primarily for setting the field to an undocumented or
+             * not yet supported value.
+             */
+            fun taxIds(taxIds: JsonField<List<CustomerTaxId>>) = apply {
+                this.taxIds = taxIds.map { it.toMutableList() }
+            }
+
+            /**
+             * Adds a single [CustomerTaxId] to [taxIds].
+             *
+             * @throws IllegalStateException if the field was previously set to a non-list.
+             */
+            fun addTaxId(taxId: CustomerTaxId) = apply {
+                taxIds =
+                    (taxIds ?: JsonField.of(mutableListOf())).also {
+                        checkKnown("taxIds", it).add(taxId)
+                    }
+            }
+
+            /**
              * A timezone identifier from the IANA timezone database, such as
              * `"America/Los_Angeles"`. This defaults to your account's timezone if not set. This
              * cannot be changed after customer creation.
@@ -2915,6 +3016,7 @@ private constructor(
                     shippingAddress,
                     taxConfiguration,
                     taxId,
+                    (taxIds ?: JsonMissing.of()).map { it.toImmutable() },
                     timezone,
                     additionalProperties.toMutableMap(),
                 )
@@ -2956,6 +3058,7 @@ private constructor(
             shippingAddress().ifPresent { it.validate() }
             taxConfiguration().ifPresent { it.validate() }
             taxId().ifPresent { it.validate() }
+            taxIds().ifPresent { it.forEach { it.validate() } }
             timezone()
             validated = true
         }
@@ -2996,6 +3099,7 @@ private constructor(
                 (shippingAddress.asKnown().getOrNull()?.validity() ?: 0) +
                 (taxConfiguration.asKnown().getOrNull()?.validity() ?: 0) +
                 (taxId.asKnown().getOrNull()?.validity() ?: 0) +
+                (taxIds.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
                 (if (timezone.asKnown().isPresent) 1 else 0)
 
         override fun equals(other: Any?): Boolean {
@@ -3024,6 +3128,7 @@ private constructor(
                 shippingAddress == other.shippingAddress &&
                 taxConfiguration == other.taxConfiguration &&
                 taxId == other.taxId &&
+                taxIds == other.taxIds &&
                 timezone == other.timezone &&
                 additionalProperties == other.additionalProperties
         }
@@ -3050,6 +3155,7 @@ private constructor(
                 shippingAddress,
                 taxConfiguration,
                 taxId,
+                taxIds,
                 timezone,
                 additionalProperties,
             )
@@ -3058,7 +3164,7 @@ private constructor(
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "Body{email=$email, name=$name, accountingSyncConfiguration=$accountingSyncConfiguration, additionalEmails=$additionalEmails, autoCollection=$autoCollection, autoIssuance=$autoIssuance, billingAddress=$billingAddress, billingEntityId=$billingEntityId, currency=$currency, emailDelivery=$emailDelivery, externalCustomerId=$externalCustomerId, hierarchy=$hierarchy, metadata=$metadata, paymentConfiguration=$paymentConfiguration, paymentProvider=$paymentProvider, paymentProviderId=$paymentProviderId, reportingConfiguration=$reportingConfiguration, shippingAddress=$shippingAddress, taxConfiguration=$taxConfiguration, taxId=$taxId, timezone=$timezone, additionalProperties=$additionalProperties}"
+            "Body{email=$email, name=$name, accountingSyncConfiguration=$accountingSyncConfiguration, additionalEmails=$additionalEmails, autoCollection=$autoCollection, autoIssuance=$autoIssuance, billingAddress=$billingAddress, billingEntityId=$billingEntityId, currency=$currency, emailDelivery=$emailDelivery, externalCustomerId=$externalCustomerId, hierarchy=$hierarchy, metadata=$metadata, paymentConfiguration=$paymentConfiguration, paymentProvider=$paymentProvider, paymentProviderId=$paymentProviderId, reportingConfiguration=$reportingConfiguration, shippingAddress=$shippingAddress, taxConfiguration=$taxConfiguration, taxId=$taxId, taxIds=$taxIds, timezone=$timezone, additionalProperties=$additionalProperties}"
     }
 
     /**

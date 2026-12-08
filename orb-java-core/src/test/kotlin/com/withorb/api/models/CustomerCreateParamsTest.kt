@@ -96,6 +96,13 @@ internal class CustomerCreateParamsTest {
                     .value("value")
                     .build()
             )
+            .addTaxId(
+                CustomerTaxId.builder()
+                    .country(CustomerTaxId.Country.AD)
+                    .type(CustomerTaxId.Type.AD_NRT)
+                    .value("value")
+                    .build()
+            )
             .timezone("timezone")
             .build()
     }
@@ -182,6 +189,13 @@ internal class CustomerCreateParamsTest {
                         .build()
                 )
                 .taxId(
+                    CustomerTaxId.builder()
+                        .country(CustomerTaxId.Country.AD)
+                        .type(CustomerTaxId.Type.AD_NRT)
+                        .value("value")
+                        .build()
+                )
+                .addTaxId(
                     CustomerTaxId.builder()
                         .country(CustomerTaxId.Country.AD)
                         .type(CustomerTaxId.Type.AD_NRT)
@@ -282,6 +296,14 @@ internal class CustomerCreateParamsTest {
             )
         assertThat(body.taxId())
             .contains(
+                CustomerTaxId.builder()
+                    .country(CustomerTaxId.Country.AD)
+                    .type(CustomerTaxId.Type.AD_NRT)
+                    .value("value")
+                    .build()
+            )
+        assertThat(body.taxIds().getOrNull())
+            .containsExactly(
                 CustomerTaxId.builder()
                     .country(CustomerTaxId.Country.AD)
                     .type(CustomerTaxId.Type.AD_NRT)

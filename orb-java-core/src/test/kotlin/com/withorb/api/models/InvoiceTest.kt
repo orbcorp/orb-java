@@ -76,6 +76,13 @@ internal class InvoiceTest {
                         .value("value")
                         .build()
                 )
+                .addCustomerTaxId(
+                    CustomerTaxId.builder()
+                        .country(CustomerTaxId.Country.AD)
+                        .type(CustomerTaxId.Type.AD_NRT)
+                        .value("value")
+                        .build()
+                )
                 .discount(JsonValue.from(mapOf<String, Any>()))
                 .addDiscount(
                     PercentageDiscount.builder()
@@ -443,6 +450,14 @@ internal class InvoiceTest {
             )
         assertThat(invoice.customerTaxId())
             .contains(
+                CustomerTaxId.builder()
+                    .country(CustomerTaxId.Country.AD)
+                    .type(CustomerTaxId.Type.AD_NRT)
+                    .value("value")
+                    .build()
+            )
+        assertThat(invoice.customerTaxIds())
+            .containsExactly(
                 CustomerTaxId.builder()
                     .country(CustomerTaxId.Country.AD)
                     .type(CustomerTaxId.Type.AD_NRT)
@@ -827,6 +842,13 @@ internal class InvoiceTest {
                         .build()
                 )
                 .customerTaxId(
+                    CustomerTaxId.builder()
+                        .country(CustomerTaxId.Country.AD)
+                        .type(CustomerTaxId.Type.AD_NRT)
+                        .value("value")
+                        .build()
+                )
+                .addCustomerTaxId(
                     CustomerTaxId.builder()
                         .country(CustomerTaxId.Country.AD)
                         .type(CustomerTaxId.Type.AD_NRT)

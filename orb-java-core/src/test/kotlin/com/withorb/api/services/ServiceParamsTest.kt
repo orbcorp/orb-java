@@ -133,6 +133,13 @@ internal class ServiceParamsTest {
                         .value("value")
                         .build()
                 )
+                .addTaxId(
+                    CustomerTaxId.builder()
+                        .country(CustomerTaxId.Country.AD)
+                        .type(CustomerTaxId.Type.AD_NRT)
+                        .value("value")
+                        .build()
+                )
                 .timezone("timezone")
                 .putAdditionalHeader("Secret-Header", "42")
                 .putAdditionalQueryParam("secret_query_param", "42")

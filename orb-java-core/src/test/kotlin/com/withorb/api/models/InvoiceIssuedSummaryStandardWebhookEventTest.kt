@@ -95,6 +95,13 @@ internal class InvoiceIssuedSummaryStandardWebhookEventTest {
                                 .value("value")
                                 .build()
                         )
+                        .addCustomerTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
                         .dueDate(OffsetDateTime.parse("2022-05-30T07:00:00+00:00"))
                         .eligibleToIssueAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .hostedInvoiceUrl("hosted_invoice_url")
@@ -239,6 +246,13 @@ internal class InvoiceIssuedSummaryStandardWebhookEventTest {
                             .build()
                     )
                     .customerTaxId(
+                        CustomerTaxId.builder()
+                            .country(CustomerTaxId.Country.AD)
+                            .type(CustomerTaxId.Type.AD_NRT)
+                            .value("value")
+                            .build()
+                    )
+                    .addCustomerTaxId(
                         CustomerTaxId.builder()
                             .country(CustomerTaxId.Country.AD)
                             .type(CustomerTaxId.Type.AD_NRT)
@@ -397,6 +411,13 @@ internal class InvoiceIssuedSummaryStandardWebhookEventTest {
                                 .build()
                         )
                         .customerTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
+                        .addCustomerTaxId(
                             CustomerTaxId.builder()
                                 .country(CustomerTaxId.Country.AD)
                                 .type(CustomerTaxId.Type.AD_NRT)

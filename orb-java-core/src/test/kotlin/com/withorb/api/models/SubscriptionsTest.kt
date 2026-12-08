@@ -138,6 +138,13 @@ internal class SubscriptionsTest {
                                         .value("value")
                                         .build()
                                 )
+                                .addTaxId(
+                                    CustomerTaxId.builder()
+                                        .country(CustomerTaxId.Country.AD)
+                                        .type(CustomerTaxId.Type.AD_NRT)
+                                        .value("value")
+                                        .build()
+                                )
                                 .timezone("timezone")
                                 .accountingSyncConfiguration(
                                     Customer.AccountingSyncConfiguration.builder()
@@ -928,6 +935,13 @@ internal class SubscriptionsTest {
                                     .value("value")
                                     .build()
                             )
+                            .addTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .timezone("timezone")
                             .accountingSyncConfiguration(
                                 Customer.AccountingSyncConfiguration.builder()
@@ -1686,6 +1700,13 @@ internal class SubscriptionsTest {
                                         .build()
                                 )
                                 .taxId(
+                                    CustomerTaxId.builder()
+                                        .country(CustomerTaxId.Country.AD)
+                                        .type(CustomerTaxId.Type.AD_NRT)
+                                        .value("value")
+                                        .build()
+                                )
+                                .addTaxId(
                                     CustomerTaxId.builder()
                                         .country(CustomerTaxId.Country.AD)
                                         .type(CustomerTaxId.Type.AD_NRT)
