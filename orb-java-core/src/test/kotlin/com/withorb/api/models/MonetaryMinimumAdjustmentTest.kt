@@ -29,6 +29,7 @@ internal class MonetaryMinimumAdjustmentTest {
                 .minimumAmount("minimum_amount")
                 .reason("reason")
                 .replacesAdjustmentId("replaces_adjustment_id")
+                .prorated(true)
                 .build()
 
         assertThat(monetaryMinimumAdjustment.id()).isEqualTo("id")
@@ -50,6 +51,7 @@ internal class MonetaryMinimumAdjustmentTest {
         assertThat(monetaryMinimumAdjustment.reason()).contains("reason")
         assertThat(monetaryMinimumAdjustment.replacesAdjustmentId())
             .contains("replaces_adjustment_id")
+        assertThat(monetaryMinimumAdjustment.prorated()).contains(true)
     }
 
     @Test
@@ -73,6 +75,7 @@ internal class MonetaryMinimumAdjustmentTest {
                 .minimumAmount("minimum_amount")
                 .reason("reason")
                 .replacesAdjustmentId("replaces_adjustment_id")
+                .prorated(true)
                 .build()
 
         val roundtrippedMonetaryMinimumAdjustment =

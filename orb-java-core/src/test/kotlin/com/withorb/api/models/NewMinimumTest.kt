@@ -32,6 +32,7 @@ internal class NewMinimumTest {
                 )
                 .isInvoiceLevel(true)
                 .priceType(NewMinimum.PriceType.USAGE)
+                .prorated(true)
                 .build()
 
         assertThat(newMinimum.adjustmentType()).isEqualTo(NewMinimum.AdjustmentType.MINIMUM)
@@ -51,6 +52,7 @@ internal class NewMinimumTest {
             )
         assertThat(newMinimum.isInvoiceLevel()).contains(true)
         assertThat(newMinimum.priceType()).contains(NewMinimum.PriceType.USAGE)
+        assertThat(newMinimum.prorated()).contains(true)
     }
 
     @Test
@@ -76,6 +78,7 @@ internal class NewMinimumTest {
                 )
                 .isInvoiceLevel(true)
                 .priceType(NewMinimum.PriceType.USAGE)
+                .prorated(true)
                 .build()
 
         val roundtrippedNewMinimum =
