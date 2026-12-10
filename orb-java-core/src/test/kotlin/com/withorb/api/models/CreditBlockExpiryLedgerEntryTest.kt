@@ -16,6 +16,14 @@ internal class CreditBlockExpiryLedgerEntryTest {
         val creditBlockExpiryLedgerEntry =
             CreditBlockExpiryLedgerEntry.builder()
                 .id("id")
+                .actor(
+                    CreditBlockExpiryLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                        .id("id")
+                        .email("email")
+                        .name("name")
+                        .type(CreditBlockExpiryLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                        .build()
+                )
                 .amount(0.0)
                 .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .creditBlock(
@@ -53,6 +61,17 @@ internal class CreditBlockExpiryLedgerEntryTest {
                 .build()
 
         assertThat(creditBlockExpiryLedgerEntry.id()).isEqualTo("id")
+        assertThat(creditBlockExpiryLedgerEntry.actor())
+            .contains(
+                CreditBlockExpiryLedgerEntry.Actor.ofLedgerEntryUser(
+                    CreditBlockExpiryLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                        .id("id")
+                        .email("email")
+                        .name("name")
+                        .type(CreditBlockExpiryLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                        .build()
+                )
+            )
         assertThat(creditBlockExpiryLedgerEntry.amount()).isEqualTo(0.0)
         assertThat(creditBlockExpiryLedgerEntry.createdAt())
             .isEqualTo(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
@@ -101,6 +120,14 @@ internal class CreditBlockExpiryLedgerEntryTest {
         val creditBlockExpiryLedgerEntry =
             CreditBlockExpiryLedgerEntry.builder()
                 .id("id")
+                .actor(
+                    CreditBlockExpiryLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                        .id("id")
+                        .email("email")
+                        .name("name")
+                        .type(CreditBlockExpiryLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                        .build()
+                )
                 .amount(0.0)
                 .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .creditBlock(

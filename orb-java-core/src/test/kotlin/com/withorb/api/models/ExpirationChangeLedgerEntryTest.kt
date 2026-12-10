@@ -16,6 +16,14 @@ internal class ExpirationChangeLedgerEntryTest {
         val expirationChangeLedgerEntry =
             ExpirationChangeLedgerEntry.builder()
                 .id("id")
+                .actor(
+                    ExpirationChangeLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                        .id("id")
+                        .email("email")
+                        .name("name")
+                        .type(ExpirationChangeLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                        .build()
+                )
                 .amount(0.0)
                 .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .creditBlock(
@@ -54,6 +62,17 @@ internal class ExpirationChangeLedgerEntryTest {
                 .build()
 
         assertThat(expirationChangeLedgerEntry.id()).isEqualTo("id")
+        assertThat(expirationChangeLedgerEntry.actor())
+            .contains(
+                ExpirationChangeLedgerEntry.Actor.ofLedgerEntryUser(
+                    ExpirationChangeLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                        .id("id")
+                        .email("email")
+                        .name("name")
+                        .type(ExpirationChangeLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                        .build()
+                )
+            )
         assertThat(expirationChangeLedgerEntry.amount()).isEqualTo(0.0)
         assertThat(expirationChangeLedgerEntry.createdAt())
             .isEqualTo(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
@@ -104,6 +123,14 @@ internal class ExpirationChangeLedgerEntryTest {
         val expirationChangeLedgerEntry =
             ExpirationChangeLedgerEntry.builder()
                 .id("id")
+                .actor(
+                    ExpirationChangeLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                        .id("id")
+                        .email("email")
+                        .name("name")
+                        .type(ExpirationChangeLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                        .build()
+                )
                 .amount(0.0)
                 .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .creditBlock(

@@ -16,6 +16,14 @@ internal class VoidLedgerEntryTest {
         val voidLedgerEntry =
             VoidLedgerEntry.builder()
                 .id("id")
+                .actor(
+                    VoidLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                        .id("id")
+                        .email("email")
+                        .name("name")
+                        .type(VoidLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                        .build()
+                )
                 .amount(0.0)
                 .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .creditBlock(
@@ -55,6 +63,17 @@ internal class VoidLedgerEntryTest {
                 .build()
 
         assertThat(voidLedgerEntry.id()).isEqualTo("id")
+        assertThat(voidLedgerEntry.actor())
+            .contains(
+                VoidLedgerEntry.Actor.ofLedgerEntryUser(
+                    VoidLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                        .id("id")
+                        .email("email")
+                        .name("name")
+                        .type(VoidLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                        .build()
+                )
+            )
         assertThat(voidLedgerEntry.amount()).isEqualTo(0.0)
         assertThat(voidLedgerEntry.createdAt())
             .isEqualTo(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
@@ -103,6 +122,14 @@ internal class VoidLedgerEntryTest {
         val voidLedgerEntry =
             VoidLedgerEntry.builder()
                 .id("id")
+                .actor(
+                    VoidLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                        .id("id")
+                        .email("email")
+                        .name("name")
+                        .type(VoidLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                        .build()
+                )
                 .amount(0.0)
                 .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .creditBlock(

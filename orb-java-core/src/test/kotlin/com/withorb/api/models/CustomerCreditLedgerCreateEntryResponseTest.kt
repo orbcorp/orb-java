@@ -20,6 +20,14 @@ internal class CustomerCreditLedgerCreateEntryResponseTest {
         val increment =
             IncrementLedgerEntry.builder()
                 .id("id")
+                .actor(
+                    IncrementLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                        .id("id")
+                        .email("email")
+                        .name("name")
+                        .type(IncrementLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                        .build()
+                )
                 .amount(0.0)
                 .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .creditBlock(
@@ -484,6 +492,14 @@ internal class CustomerCreditLedgerCreateEntryResponseTest {
             CustomerCreditLedgerCreateEntryResponse.ofIncrement(
                 IncrementLedgerEntry.builder()
                     .id("id")
+                    .actor(
+                        IncrementLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                            .id("id")
+                            .email("email")
+                            .name("name")
+                            .type(IncrementLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                            .build()
+                    )
                     .amount(0.0)
                     .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                     .creditBlock(
@@ -956,6 +972,14 @@ internal class CustomerCreditLedgerCreateEntryResponseTest {
         val decrement =
             DecrementLedgerEntry.builder()
                 .id("id")
+                .actor(
+                    DecrementLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                        .id("id")
+                        .email("email")
+                        .name("name")
+                        .type(DecrementLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                        .build()
+                )
                 .amount(0.0)
                 .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .creditBlock(
@@ -1014,6 +1038,14 @@ internal class CustomerCreditLedgerCreateEntryResponseTest {
             CustomerCreditLedgerCreateEntryResponse.ofDecrement(
                 DecrementLedgerEntry.builder()
                     .id("id")
+                    .actor(
+                        DecrementLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                            .id("id")
+                            .email("email")
+                            .name("name")
+                            .type(DecrementLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                            .build()
+                    )
                     .amount(0.0)
                     .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                     .creditBlock(
@@ -1069,6 +1101,14 @@ internal class CustomerCreditLedgerCreateEntryResponseTest {
         val expirationChange =
             ExpirationChangeLedgerEntry.builder()
                 .id("id")
+                .actor(
+                    ExpirationChangeLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                        .id("id")
+                        .email("email")
+                        .name("name")
+                        .type(ExpirationChangeLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                        .build()
+                )
                 .amount(0.0)
                 .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .creditBlock(
@@ -1126,6 +1166,14 @@ internal class CustomerCreditLedgerCreateEntryResponseTest {
             CustomerCreditLedgerCreateEntryResponse.ofExpirationChange(
                 ExpirationChangeLedgerEntry.builder()
                     .id("id")
+                    .actor(
+                        ExpirationChangeLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                            .id("id")
+                            .email("email")
+                            .name("name")
+                            .type(ExpirationChangeLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                            .build()
+                    )
                     .amount(0.0)
                     .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                     .creditBlock(
@@ -1179,6 +1227,14 @@ internal class CustomerCreditLedgerCreateEntryResponseTest {
         val creditBlockExpiry =
             CreditBlockExpiryLedgerEntry.builder()
                 .id("id")
+                .actor(
+                    CreditBlockExpiryLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                        .id("id")
+                        .email("email")
+                        .name("name")
+                        .type(CreditBlockExpiryLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                        .build()
+                )
                 .amount(0.0)
                 .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .creditBlock(
@@ -1235,6 +1291,14 @@ internal class CustomerCreditLedgerCreateEntryResponseTest {
             CustomerCreditLedgerCreateEntryResponse.ofCreditBlockExpiry(
                 CreditBlockExpiryLedgerEntry.builder()
                     .id("id")
+                    .actor(
+                        CreditBlockExpiryLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                            .id("id")
+                            .email("email")
+                            .name("name")
+                            .type(CreditBlockExpiryLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                            .build()
+                    )
                     .amount(0.0)
                     .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                     .creditBlock(
@@ -1287,6 +1351,14 @@ internal class CustomerCreditLedgerCreateEntryResponseTest {
         val void_ =
             VoidLedgerEntry.builder()
                 .id("id")
+                .actor(
+                    VoidLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                        .id("id")
+                        .email("email")
+                        .name("name")
+                        .type(VoidLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                        .build()
+                )
                 .amount(0.0)
                 .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .creditBlock(
@@ -1344,6 +1416,14 @@ internal class CustomerCreditLedgerCreateEntryResponseTest {
             CustomerCreditLedgerCreateEntryResponse.ofVoid(
                 VoidLedgerEntry.builder()
                     .id("id")
+                    .actor(
+                        VoidLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                            .id("id")
+                            .email("email")
+                            .name("name")
+                            .type(VoidLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                            .build()
+                    )
                     .amount(0.0)
                     .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                     .creditBlock(
@@ -1398,6 +1478,14 @@ internal class CustomerCreditLedgerCreateEntryResponseTest {
         val voidInitiated =
             VoidInitiatedLedgerEntry.builder()
                 .id("id")
+                .actor(
+                    VoidInitiatedLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                        .id("id")
+                        .email("email")
+                        .name("name")
+                        .type(VoidInitiatedLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                        .build()
+                )
                 .amount(0.0)
                 .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .creditBlock(
@@ -1456,6 +1544,14 @@ internal class CustomerCreditLedgerCreateEntryResponseTest {
             CustomerCreditLedgerCreateEntryResponse.ofVoidInitiated(
                 VoidInitiatedLedgerEntry.builder()
                     .id("id")
+                    .actor(
+                        VoidInitiatedLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                            .id("id")
+                            .email("email")
+                            .name("name")
+                            .type(VoidInitiatedLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                            .build()
+                    )
                     .amount(0.0)
                     .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                     .creditBlock(
@@ -1511,6 +1607,14 @@ internal class CustomerCreditLedgerCreateEntryResponseTest {
         val amendment =
             AmendmentLedgerEntry.builder()
                 .id("id")
+                .actor(
+                    AmendmentLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                        .id("id")
+                        .email("email")
+                        .name("name")
+                        .type(AmendmentLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                        .build()
+                )
                 .amount(0.0)
                 .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .creditBlock(
@@ -1566,6 +1670,14 @@ internal class CustomerCreditLedgerCreateEntryResponseTest {
             CustomerCreditLedgerCreateEntryResponse.ofAmendment(
                 AmendmentLedgerEntry.builder()
                     .id("id")
+                    .actor(
+                        AmendmentLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                            .id("id")
+                            .email("email")
+                            .name("name")
+                            .type(AmendmentLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                            .build()
+                    )
                     .amount(0.0)
                     .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                     .creditBlock(

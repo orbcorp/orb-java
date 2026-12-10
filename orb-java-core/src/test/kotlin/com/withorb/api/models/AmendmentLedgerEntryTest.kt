@@ -16,6 +16,14 @@ internal class AmendmentLedgerEntryTest {
         val amendmentLedgerEntry =
             AmendmentLedgerEntry.builder()
                 .id("id")
+                .actor(
+                    AmendmentLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                        .id("id")
+                        .email("email")
+                        .name("name")
+                        .type(AmendmentLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                        .build()
+                )
                 .amount(0.0)
                 .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .creditBlock(
@@ -53,6 +61,17 @@ internal class AmendmentLedgerEntryTest {
                 .build()
 
         assertThat(amendmentLedgerEntry.id()).isEqualTo("id")
+        assertThat(amendmentLedgerEntry.actor())
+            .contains(
+                AmendmentLedgerEntry.Actor.ofLedgerEntryUser(
+                    AmendmentLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                        .id("id")
+                        .email("email")
+                        .name("name")
+                        .type(AmendmentLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                        .build()
+                )
+            )
         assertThat(amendmentLedgerEntry.amount()).isEqualTo(0.0)
         assertThat(amendmentLedgerEntry.createdAt())
             .isEqualTo(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
@@ -101,6 +120,14 @@ internal class AmendmentLedgerEntryTest {
         val amendmentLedgerEntry =
             AmendmentLedgerEntry.builder()
                 .id("id")
+                .actor(
+                    AmendmentLedgerEntry.Actor.LedgerEntryUserActor.builder()
+                        .id("id")
+                        .email("email")
+                        .name("name")
+                        .type(AmendmentLedgerEntry.Actor.LedgerEntryUserActor.Type.USER)
+                        .build()
+                )
                 .amount(0.0)
                 .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .creditBlock(
