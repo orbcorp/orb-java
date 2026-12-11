@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.65.0](https://github.com/orbcorp/orb-java/compare/v1.64.0...v1.65.0) (2026-12-11)
+
+
+### Features
+
+* **api:** add actor field to credit ledger entries ([6362da6](https://github.com/orbcorp/orb-java/commit/6362da6e6db2bd347a84e2488f9add9de4ef5a65))
+
 ## [1.64.0](https://github.com/orbcorp/orb-java/compare/v1.63.0...v1.64.0) (2026-12-09)
 
 
