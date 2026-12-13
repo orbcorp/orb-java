@@ -1,6 +1,6 @@
 allprojects {
     group = "com.withorb.api"
-    version = "1.65.0" // x-release-please-version
+    version = "1.66.0" // x-release-please-version
 }
 
 subprojects {

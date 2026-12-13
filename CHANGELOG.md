@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.66.0](https://github.com/orbcorp/orb-java/compare/v1.65.0...v1.66.0) (2026-12-13)
+
+
+### Features
+
+* **api:** add endpoints to reset customer portal and hosted invoice URLs ([21c42a4](https://github.com/orbcorp/orb-java/commit/21c42a4cde2e615a17e9af442bb626ad1b55acdf))
+
 ## [1.65.0](https://github.com/orbcorp/orb-java/compare/v1.64.0...v1.65.0) (2026-12-11)
 
 
