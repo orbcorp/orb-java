@@ -4,6 +4,7 @@ package com.withorb.api.models
 
 import com.fasterxml.jackson.module.kotlin.jacksonTypeRef
 import com.withorb.api.core.jsonMapper
+import java.time.OffsetDateTime
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
@@ -14,7 +15,9 @@ internal class CustomerCreditTopUpListByExternalIdResponseTest {
         val customerCreditTopUpListByExternalIdResponse =
             CustomerCreditTopUpListByExternalIdResponse.builder()
                 .id("id")
+                .active(true)
                 .amount("amount")
+                .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .currency("currency")
                 .invoiceSettings(
                     TopUpInvoiceSettings.builder()
@@ -31,7 +34,10 @@ internal class CustomerCreditTopUpListByExternalIdResponseTest {
                 .build()
 
         assertThat(customerCreditTopUpListByExternalIdResponse.id()).isEqualTo("id")
+        assertThat(customerCreditTopUpListByExternalIdResponse.active()).isEqualTo(true)
         assertThat(customerCreditTopUpListByExternalIdResponse.amount()).isEqualTo("amount")
+        assertThat(customerCreditTopUpListByExternalIdResponse.createdAt())
+            .isEqualTo(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
         assertThat(customerCreditTopUpListByExternalIdResponse.currency()).isEqualTo("currency")
         assertThat(customerCreditTopUpListByExternalIdResponse.invoiceSettings())
             .isEqualTo(
@@ -56,7 +62,9 @@ internal class CustomerCreditTopUpListByExternalIdResponseTest {
         val customerCreditTopUpListByExternalIdResponse =
             CustomerCreditTopUpListByExternalIdResponse.builder()
                 .id("id")
+                .active(true)
                 .amount("amount")
+                .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .currency("currency")
                 .invoiceSettings(
                     TopUpInvoiceSettings.builder()

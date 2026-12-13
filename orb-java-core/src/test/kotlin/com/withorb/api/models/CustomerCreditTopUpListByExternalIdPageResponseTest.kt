@@ -4,6 +4,7 @@ package com.withorb.api.models
 
 import com.fasterxml.jackson.module.kotlin.jacksonTypeRef
 import com.withorb.api.core.jsonMapper
+import java.time.OffsetDateTime
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
@@ -16,7 +17,9 @@ internal class CustomerCreditTopUpListByExternalIdPageResponseTest {
                 .addData(
                     CustomerCreditTopUpListByExternalIdResponse.builder()
                         .id("id")
+                        .active(true)
                         .amount("amount")
+                        .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .currency("currency")
                         .invoiceSettings(
                             TopUpInvoiceSettings.builder()
@@ -43,7 +46,9 @@ internal class CustomerCreditTopUpListByExternalIdPageResponseTest {
             .containsExactly(
                 CustomerCreditTopUpListByExternalIdResponse.builder()
                     .id("id")
+                    .active(true)
                     .amount("amount")
+                    .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                     .currency("currency")
                     .invoiceSettings(
                         TopUpInvoiceSettings.builder()
@@ -73,7 +78,9 @@ internal class CustomerCreditTopUpListByExternalIdPageResponseTest {
                 .addData(
                     CustomerCreditTopUpListByExternalIdResponse.builder()
                         .id("id")
+                        .active(true)
                         .amount("amount")
+                        .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .currency("currency")
                         .invoiceSettings(
                             TopUpInvoiceSettings.builder()

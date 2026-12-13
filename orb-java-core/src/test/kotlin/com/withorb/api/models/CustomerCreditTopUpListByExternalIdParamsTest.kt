@@ -13,6 +13,7 @@ internal class CustomerCreditTopUpListByExternalIdParamsTest {
         CustomerCreditTopUpListByExternalIdParams.builder()
             .externalCustomerId("external_customer_id")
             .cursor("cursor")
+            .includeInactive(true)
             .limit(1L)
             .build()
     }
@@ -35,13 +36,20 @@ internal class CustomerCreditTopUpListByExternalIdParamsTest {
             CustomerCreditTopUpListByExternalIdParams.builder()
                 .externalCustomerId("external_customer_id")
                 .cursor("cursor")
+                .includeInactive(true)
                 .limit(1L)
                 .build()
 
         val queryParams = params._queryParams()
 
         assertThat(queryParams)
-            .isEqualTo(QueryParams.builder().put("cursor", "cursor").put("limit", "1").build())
+            .isEqualTo(
+                QueryParams.builder()
+                    .put("cursor", "cursor")
+                    .put("include_inactive", "true")
+                    .put("limit", "1")
+                    .build()
+            )
     }
 
     @Test
