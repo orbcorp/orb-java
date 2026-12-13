@@ -34,8 +34,8 @@ private constructor(
     fun webhookEndpointId(): Optional<String> = Optional.ofNullable(webhookEndpointId)
 
     /**
-     * The webhook event types to send to this endpoint. Null sends all event types; omit to leave
-     * them unchanged.
+     * The webhook event types to send to this endpoint. Null sends every event type currently
+     * available to the account; omit to leave them unchanged.
      *
      * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the server
      *   responded with an unexpected value).
@@ -137,8 +137,8 @@ private constructor(
         fun body(body: Body) = apply { this.body = body.toBuilder() }
 
         /**
-         * The webhook event types to send to this endpoint. Null sends all event types; omit to
-         * leave them unchanged.
+         * The webhook event types to send to this endpoint. Null sends every event type currently
+         * available to the account; omit to leave them unchanged.
          */
         fun enabledEventTypes(enabledEventTypes: List<String>?) = apply {
             body.enabledEventTypes(enabledEventTypes)
@@ -367,8 +367,8 @@ private constructor(
         ) : this(enabledEventTypes, payloadStyle, url, mutableMapOf())
 
         /**
-         * The webhook event types to send to this endpoint. Null sends all event types; omit to
-         * leave them unchanged.
+         * The webhook event types to send to this endpoint. Null sends every event type currently
+         * available to the account; omit to leave them unchanged.
          *
          * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the
          *   server responded with an unexpected value).
@@ -455,8 +455,8 @@ private constructor(
             }
 
             /**
-             * The webhook event types to send to this endpoint. Null sends all event types; omit to
-             * leave them unchanged.
+             * The webhook event types to send to this endpoint. Null sends every event type
+             * currently available to the account; omit to leave them unchanged.
              */
             fun enabledEventTypes(enabledEventTypes: List<String>?) =
                 enabledEventTypes(JsonField.ofNullable(enabledEventTypes))

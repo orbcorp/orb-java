@@ -27,6 +27,10 @@ import kotlin.jvm.optionals.getOrNull
  * This endpoint creates a webhook endpoint and returns the secret used to sign its webhook events.
  * The secret isn't returned by any other endpoint. An account can have at most 20 webhook endpoints
  * by default.
+ *
+ * If `enabled_event_types` is omitted or null, the endpoint is subscribed to every event type
+ * available to the account when it's created. Event types Orb adds later aren't sent to it until
+ * you add them with the update endpoint.
  */
 class WebhookEndpointCreateParams
 private constructor(
@@ -44,8 +48,8 @@ private constructor(
     fun url(): String = body.url()
 
     /**
-     * The webhook event types to send to this endpoint. If omitted or null, all event types are
-     * sent.
+     * The webhook event types to send to this endpoint. If omitted or null, every event type
+     * currently available to the account is sent.
      *
      * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the server
      *   responded with an unexpected value).
@@ -143,8 +147,8 @@ private constructor(
         fun url(url: JsonField<String>) = apply { body.url(url) }
 
         /**
-         * The webhook event types to send to this endpoint. If omitted or null, all event types are
-         * sent.
+         * The webhook event types to send to this endpoint. If omitted or null, every event type
+         * currently available to the account is sent.
          */
         fun enabledEventTypes(enabledEventTypes: List<String>?) = apply {
             body.enabledEventTypes(enabledEventTypes)
@@ -367,8 +371,8 @@ private constructor(
         fun url(): String = url.getRequired("url")
 
         /**
-         * The webhook event types to send to this endpoint. If omitted or null, all event types are
-         * sent.
+         * The webhook event types to send to this endpoint. If omitted or null, every event type
+         * currently available to the account is sent.
          *
          * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the
          *   server responded with an unexpected value).
@@ -466,8 +470,8 @@ private constructor(
             fun url(url: JsonField<String>) = apply { this.url = url }
 
             /**
-             * The webhook event types to send to this endpoint. If omitted or null, all event types
-             * are sent.
+             * The webhook event types to send to this endpoint. If omitted or null, every event
+             * type currently available to the account is sent.
              */
             fun enabledEventTypes(enabledEventTypes: List<String>?) =
                 enabledEventTypes(JsonField.ofNullable(enabledEventTypes))

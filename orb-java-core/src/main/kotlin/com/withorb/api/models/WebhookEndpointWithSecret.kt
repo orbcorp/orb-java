@@ -77,7 +77,9 @@ private constructor(
     fun enabled(): Boolean = enabled.getRequired("enabled")
 
     /**
-     * The webhook event types sent to this endpoint. If null, all event types are sent.
+     * The webhook event types sent to this endpoint. An endpoint created without a list is
+     * subscribed to every event type available to the account when it's created. Event types Orb
+     * adds later aren't sent to it until you add them with the update endpoint.
      *
      * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the server
      *   responded with an unexpected value).
@@ -258,7 +260,11 @@ private constructor(
          */
         fun enabled(enabled: JsonField<Boolean>) = apply { this.enabled = enabled }
 
-        /** The webhook event types sent to this endpoint. If null, all event types are sent. */
+        /**
+         * The webhook event types sent to this endpoint. An endpoint created without a list is
+         * subscribed to every event type available to the account when it's created. Event types
+         * Orb adds later aren't sent to it until you add them with the update endpoint.
+         */
         fun enabledEventTypes(enabledEventTypes: List<String>?) =
             enabledEventTypes(JsonField.ofNullable(enabledEventTypes))
 

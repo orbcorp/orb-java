@@ -325,13 +325,21 @@ private constructor(
     fun invoiceIssueFailed(): Optional<InvoiceIssueFailedStandardWebhookEvent> =
         Optional.ofNullable(invoiceIssueFailed)
 
-    /** Issued when an invoice transitions to the "issued" state. */
+    /**
+     * Issued when an invoice transitions to the "issued" state.
+     *
+     * By default, Orb doesn't send this event for an invoice with no line items, such as an invoice
+     * whose only usage prices had no usage in the period.
+     */
     fun invoiceIssued(): Optional<InvoiceIssuedStandardWebhookEvent> =
         Optional.ofNullable(invoiceIssued)
 
     /**
      * A lightweight variant of invoice.issued for accounts configured to receive a summarized
      * invoice payload.
+     *
+     * By default, Orb doesn't send this event for an invoice with no line items, such as an invoice
+     * whose only usage prices had no usage in the period.
      */
     fun invoiceIssuedSummary(): Optional<InvoiceIssuedSummaryStandardWebhookEvent> =
         Optional.ofNullable(invoiceIssuedSummary)
@@ -858,13 +866,21 @@ private constructor(
     fun asInvoiceIssueFailed(): InvoiceIssueFailedStandardWebhookEvent =
         invoiceIssueFailed.getOrThrow("invoiceIssueFailed")
 
-    /** Issued when an invoice transitions to the "issued" state. */
+    /**
+     * Issued when an invoice transitions to the "issued" state.
+     *
+     * By default, Orb doesn't send this event for an invoice with no line items, such as an invoice
+     * whose only usage prices had no usage in the period.
+     */
     fun asInvoiceIssued(): InvoiceIssuedStandardWebhookEvent =
         invoiceIssued.getOrThrow("invoiceIssued")
 
     /**
      * A lightweight variant of invoice.issued for accounts configured to receive a summarized
      * invoice payload.
+     *
+     * By default, Orb doesn't send this event for an invoice with no line items, such as an invoice
+     * whose only usage prices had no usage in the period.
      */
     fun asInvoiceIssuedSummary(): InvoiceIssuedSummaryStandardWebhookEvent =
         invoiceIssuedSummary.getOrThrow("invoiceIssuedSummary")
@@ -2745,7 +2761,12 @@ private constructor(
         fun ofInvoiceIssueFailed(invoiceIssueFailed: InvoiceIssueFailedStandardWebhookEvent) =
             UnwrapStandardWebhookEvent(invoiceIssueFailed = invoiceIssueFailed)
 
-        /** Issued when an invoice transitions to the "issued" state. */
+        /**
+         * Issued when an invoice transitions to the "issued" state.
+         *
+         * By default, Orb doesn't send this event for an invoice with no line items, such as an
+         * invoice whose only usage prices had no usage in the period.
+         */
         @JvmStatic
         fun ofInvoiceIssued(invoiceIssued: InvoiceIssuedStandardWebhookEvent) =
             UnwrapStandardWebhookEvent(invoiceIssued = invoiceIssued)
@@ -2753,6 +2774,9 @@ private constructor(
         /**
          * A lightweight variant of invoice.issued for accounts configured to receive a summarized
          * invoice payload.
+         *
+         * By default, Orb doesn't send this event for an invoice with no line items, such as an
+         * invoice whose only usage prices had no usage in the period.
          */
         @JvmStatic
         fun ofInvoiceIssuedSummary(invoiceIssuedSummary: InvoiceIssuedSummaryStandardWebhookEvent) =
@@ -3272,12 +3296,20 @@ private constructor(
         /** Issued when an invoice issue attempt fails. */
         fun visitInvoiceIssueFailed(invoiceIssueFailed: InvoiceIssueFailedStandardWebhookEvent): T
 
-        /** Issued when an invoice transitions to the "issued" state. */
+        /**
+         * Issued when an invoice transitions to the "issued" state.
+         *
+         * By default, Orb doesn't send this event for an invoice with no line items, such as an
+         * invoice whose only usage prices had no usage in the period.
+         */
         fun visitInvoiceIssued(invoiceIssued: InvoiceIssuedStandardWebhookEvent): T
 
         /**
          * A lightweight variant of invoice.issued for accounts configured to receive a summarized
          * invoice payload.
+         *
+         * By default, Orb doesn't send this event for an invoice with no line items, such as an
+         * invoice whose only usage prices had no usage in the period.
          */
         fun visitInvoiceIssuedSummary(
             invoiceIssuedSummary: InvoiceIssuedSummaryStandardWebhookEvent
