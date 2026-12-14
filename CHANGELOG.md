@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.67.0](https://github.com/orbcorp/orb-java/compare/v1.66.0...v1.67.0) (2026-12-14)
+
+
+### Features
+
+* **api:** Add Orb-Cache-Control header to customer credit balance alert creation ([0b0eed0](https://github.com/orbcorp/orb-java/commit/0b0eed0e3bfbee12890b1022ba3e8eaa6f00a598))
+* **api:** api update ([0b0eed0](https://github.com/orbcorp/orb-java/commit/0b0eed0e3bfbee12890b1022ba3e8eaa6f00a598))
+* **api:** api update ([9666f02](https://github.com/orbcorp/orb-java/commit/9666f020c7feac7f93261ba0e6dc69d7dbebebfa))
+
 ## [1.66.0](https://github.com/orbcorp/orb-java/compare/v1.65.0...v1.66.0) (2026-12-13)
 
 
