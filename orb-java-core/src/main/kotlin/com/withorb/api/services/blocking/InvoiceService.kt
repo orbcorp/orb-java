@@ -24,6 +24,7 @@ import com.withorb.api.models.InvoiceMarkPaidParams
 import com.withorb.api.models.InvoicePayParams
 import com.withorb.api.models.InvoiceRegenerateInvoicePdfParams
 import com.withorb.api.models.InvoiceRegenerateReceiptPdfParams
+import com.withorb.api.models.InvoiceResetHostedInvoiceUrlParams
 import com.withorb.api.models.InvoiceUpdateParams
 import com.withorb.api.models.InvoiceVoidInvoiceParams
 import java.util.function.Consumer
@@ -474,6 +475,41 @@ interface InvoiceService {
     /** @see regenerateReceiptPdf */
     fun regenerateReceiptPdf(invoiceId: String, requestOptions: RequestOptions): Invoice =
         regenerateReceiptPdf(invoiceId, InvoiceRegenerateReceiptPdfParams.none(), requestOptions)
+
+    /**
+     * Resets the invoice's `hosted_invoice_url`. The existing URL stops working immediately and the
+     * returned invoice has a new `hosted_invoice_url`.
+     */
+    fun resetHostedInvoiceUrl(invoiceId: String): Invoice =
+        resetHostedInvoiceUrl(invoiceId, InvoiceResetHostedInvoiceUrlParams.none())
+
+    /** @see resetHostedInvoiceUrl */
+    fun resetHostedInvoiceUrl(
+        invoiceId: String,
+        params: InvoiceResetHostedInvoiceUrlParams = InvoiceResetHostedInvoiceUrlParams.none(),
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): Invoice =
+        resetHostedInvoiceUrl(params.toBuilder().invoiceId(invoiceId).build(), requestOptions)
+
+    /** @see resetHostedInvoiceUrl */
+    fun resetHostedInvoiceUrl(
+        invoiceId: String,
+        params: InvoiceResetHostedInvoiceUrlParams = InvoiceResetHostedInvoiceUrlParams.none(),
+    ): Invoice = resetHostedInvoiceUrl(invoiceId, params, RequestOptions.none())
+
+    /** @see resetHostedInvoiceUrl */
+    fun resetHostedInvoiceUrl(
+        params: InvoiceResetHostedInvoiceUrlParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): Invoice
+
+    /** @see resetHostedInvoiceUrl */
+    fun resetHostedInvoiceUrl(params: InvoiceResetHostedInvoiceUrlParams): Invoice =
+        resetHostedInvoiceUrl(params, RequestOptions.none())
+
+    /** @see resetHostedInvoiceUrl */
+    fun resetHostedInvoiceUrl(invoiceId: String, requestOptions: RequestOptions): Invoice =
+        resetHostedInvoiceUrl(invoiceId, InvoiceResetHostedInvoiceUrlParams.none(), requestOptions)
 
     /**
      * This endpoint allows an invoice's status to be set to the `void` status. This can only be
@@ -974,6 +1010,56 @@ interface InvoiceService {
             regenerateReceiptPdf(
                 invoiceId,
                 InvoiceRegenerateReceiptPdfParams.none(),
+                requestOptions,
+            )
+
+        /**
+         * Returns a raw HTTP response for `post /invoices/{invoice_id}/reset_hosted_invoice_url`,
+         * but is otherwise the same as [InvoiceService.resetHostedInvoiceUrl].
+         */
+        @MustBeClosed
+        fun resetHostedInvoiceUrl(invoiceId: String): HttpResponseFor<Invoice> =
+            resetHostedInvoiceUrl(invoiceId, InvoiceResetHostedInvoiceUrlParams.none())
+
+        /** @see resetHostedInvoiceUrl */
+        @MustBeClosed
+        fun resetHostedInvoiceUrl(
+            invoiceId: String,
+            params: InvoiceResetHostedInvoiceUrlParams = InvoiceResetHostedInvoiceUrlParams.none(),
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): HttpResponseFor<Invoice> =
+            resetHostedInvoiceUrl(params.toBuilder().invoiceId(invoiceId).build(), requestOptions)
+
+        /** @see resetHostedInvoiceUrl */
+        @MustBeClosed
+        fun resetHostedInvoiceUrl(
+            invoiceId: String,
+            params: InvoiceResetHostedInvoiceUrlParams = InvoiceResetHostedInvoiceUrlParams.none(),
+        ): HttpResponseFor<Invoice> =
+            resetHostedInvoiceUrl(invoiceId, params, RequestOptions.none())
+
+        /** @see resetHostedInvoiceUrl */
+        @MustBeClosed
+        fun resetHostedInvoiceUrl(
+            params: InvoiceResetHostedInvoiceUrlParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): HttpResponseFor<Invoice>
+
+        /** @see resetHostedInvoiceUrl */
+        @MustBeClosed
+        fun resetHostedInvoiceUrl(
+            params: InvoiceResetHostedInvoiceUrlParams
+        ): HttpResponseFor<Invoice> = resetHostedInvoiceUrl(params, RequestOptions.none())
+
+        /** @see resetHostedInvoiceUrl */
+        @MustBeClosed
+        fun resetHostedInvoiceUrl(
+            invoiceId: String,
+            requestOptions: RequestOptions,
+        ): HttpResponseFor<Invoice> =
+            resetHostedInvoiceUrl(
+                invoiceId,
+                InvoiceResetHostedInvoiceUrlParams.none(),
                 requestOptions,
             )
 

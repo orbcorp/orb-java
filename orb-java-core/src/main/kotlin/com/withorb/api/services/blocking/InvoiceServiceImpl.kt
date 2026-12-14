@@ -36,6 +36,7 @@ import com.withorb.api.models.InvoiceMarkPaidParams
 import com.withorb.api.models.InvoicePayParams
 import com.withorb.api.models.InvoiceRegenerateInvoicePdfParams
 import com.withorb.api.models.InvoiceRegenerateReceiptPdfParams
+import com.withorb.api.models.InvoiceResetHostedInvoiceUrlParams
 import com.withorb.api.models.InvoiceUpdateParams
 import com.withorb.api.models.InvoiceVoidInvoiceParams
 import java.util.function.Consumer
@@ -130,6 +131,13 @@ class InvoiceServiceImpl internal constructor(private val clientOptions: ClientO
     ): Invoice =
         // post /invoices/{invoice_id}/regenerate_receipt_pdf
         withRawResponse().regenerateReceiptPdf(params, requestOptions).parse()
+
+    override fun resetHostedInvoiceUrl(
+        params: InvoiceResetHostedInvoiceUrlParams,
+        requestOptions: RequestOptions,
+    ): Invoice =
+        // post /invoices/{invoice_id}/reset_hosted_invoice_url
+        withRawResponse().resetHostedInvoiceUrl(params, requestOptions).parse()
 
     override fun voidInvoice(
         params: InvoiceVoidInvoiceParams,
@@ -537,6 +545,37 @@ class InvoiceServiceImpl internal constructor(private val clientOptions: ClientO
             return errorHandler.handle(response).parseable {
                 response
                     .use { regenerateReceiptPdfHandler.handle(it) }
+                    .also {
+                        if (requestOptions.responseValidation!!) {
+                            it.validate()
+                        }
+                    }
+            }
+        }
+
+        private val resetHostedInvoiceUrlHandler: Handler<Invoice> =
+            jsonHandler<Invoice>(clientOptions.jsonMapper)
+
+        override fun resetHostedInvoiceUrl(
+            params: InvoiceResetHostedInvoiceUrlParams,
+            requestOptions: RequestOptions,
+        ): HttpResponseFor<Invoice> {
+            // We check here instead of in the params builder because this can be specified
+            // positionally or in the params class.
+            checkRequired("invoiceId", params.invoiceId().getOrNull())
+            val request =
+                HttpRequest.builder()
+                    .method(HttpMethod.POST)
+                    .baseUrl(clientOptions.baseUrl())
+                    .addPathSegments("invoices", params._pathParam(0), "reset_hosted_invoice_url")
+                    .apply { params._body().ifPresent { body(json(clientOptions.jsonMapper, it)) } }
+                    .build()
+                    .prepare(clientOptions, params)
+            val requestOptions = requestOptions.applyDefaults(RequestOptions.from(clientOptions))
+            val response = clientOptions.httpClient.execute(request, requestOptions)
+            return errorHandler.handle(response).parseable {
+                response
+                    .use { resetHostedInvoiceUrlHandler.handle(it) }
                     .also {
                         if (requestOptions.responseValidation!!) {
                             it.validate()

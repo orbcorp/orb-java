@@ -17,6 +17,8 @@ import com.withorb.api.models.CustomerFetchByExternalIdParams
 import com.withorb.api.models.CustomerFetchParams
 import com.withorb.api.models.CustomerListPageAsync
 import com.withorb.api.models.CustomerListParams
+import com.withorb.api.models.CustomerResetPortalUrlByExternalIdParams
+import com.withorb.api.models.CustomerResetPortalUrlParams
 import com.withorb.api.models.CustomerSyncPaymentMethodsFromGatewayByExternalCustomerIdParams
 import com.withorb.api.models.CustomerSyncPaymentMethodsFromGatewayParams
 import com.withorb.api.models.CustomerUpdateByExternalIdParams
@@ -441,6 +443,98 @@ interface CustomerServiceAsync {
         fetchByExternalId(
             externalCustomerId,
             CustomerFetchByExternalIdParams.none(),
+            requestOptions,
+        )
+
+    /**
+     * Resets the customer's permanent portal URL. The existing `portal_url` stops working
+     * immediately and the returned customer has a new `portal_url`. Short-lived URLs created with
+     * [Create portal session](create-customer-portal-session) are not affected.
+     */
+    fun resetPortalUrl(customerId: String): CompletableFuture<Customer> =
+        resetPortalUrl(customerId, CustomerResetPortalUrlParams.none())
+
+    /** @see resetPortalUrl */
+    fun resetPortalUrl(
+        customerId: String,
+        params: CustomerResetPortalUrlParams = CustomerResetPortalUrlParams.none(),
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): CompletableFuture<Customer> =
+        resetPortalUrl(params.toBuilder().customerId(customerId).build(), requestOptions)
+
+    /** @see resetPortalUrl */
+    fun resetPortalUrl(
+        customerId: String,
+        params: CustomerResetPortalUrlParams = CustomerResetPortalUrlParams.none(),
+    ): CompletableFuture<Customer> = resetPortalUrl(customerId, params, RequestOptions.none())
+
+    /** @see resetPortalUrl */
+    fun resetPortalUrl(
+        params: CustomerResetPortalUrlParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): CompletableFuture<Customer>
+
+    /** @see resetPortalUrl */
+    fun resetPortalUrl(params: CustomerResetPortalUrlParams): CompletableFuture<Customer> =
+        resetPortalUrl(params, RequestOptions.none())
+
+    /** @see resetPortalUrl */
+    fun resetPortalUrl(
+        customerId: String,
+        requestOptions: RequestOptions,
+    ): CompletableFuture<Customer> =
+        resetPortalUrl(customerId, CustomerResetPortalUrlParams.none(), requestOptions)
+
+    /**
+     * Resets the customer's permanent portal URL. The existing `portal_url` stops working
+     * immediately and the returned customer has a new `portal_url`. Short-lived URLs created with
+     * [Create portal session](create-customer-portal-session) are not affected.
+     */
+    fun resetPortalUrlByExternalId(externalCustomerId: String): CompletableFuture<Customer> =
+        resetPortalUrlByExternalId(
+            externalCustomerId,
+            CustomerResetPortalUrlByExternalIdParams.none(),
+        )
+
+    /** @see resetPortalUrlByExternalId */
+    fun resetPortalUrlByExternalId(
+        externalCustomerId: String,
+        params: CustomerResetPortalUrlByExternalIdParams =
+            CustomerResetPortalUrlByExternalIdParams.none(),
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): CompletableFuture<Customer> =
+        resetPortalUrlByExternalId(
+            params.toBuilder().externalCustomerId(externalCustomerId).build(),
+            requestOptions,
+        )
+
+    /** @see resetPortalUrlByExternalId */
+    fun resetPortalUrlByExternalId(
+        externalCustomerId: String,
+        params: CustomerResetPortalUrlByExternalIdParams =
+            CustomerResetPortalUrlByExternalIdParams.none(),
+    ): CompletableFuture<Customer> =
+        resetPortalUrlByExternalId(externalCustomerId, params, RequestOptions.none())
+
+    /** @see resetPortalUrlByExternalId */
+    fun resetPortalUrlByExternalId(
+        params: CustomerResetPortalUrlByExternalIdParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): CompletableFuture<Customer>
+
+    /** @see resetPortalUrlByExternalId */
+    fun resetPortalUrlByExternalId(
+        params: CustomerResetPortalUrlByExternalIdParams
+    ): CompletableFuture<Customer> = resetPortalUrlByExternalId(params, RequestOptions.none())
+
+    /** @see resetPortalUrlByExternalId */
+    fun resetPortalUrlByExternalId(
+        externalCustomerId: String,
+        requestOptions: RequestOptions,
+    ): CompletableFuture<Customer> =
+        resetPortalUrlByExternalId(
+            externalCustomerId,
+            CustomerResetPortalUrlByExternalIdParams.none(),
             requestOptions,
         )
 
@@ -987,6 +1081,103 @@ interface CustomerServiceAsync {
             fetchByExternalId(
                 externalCustomerId,
                 CustomerFetchByExternalIdParams.none(),
+                requestOptions,
+            )
+
+        /**
+         * Returns a raw HTTP response for `post /customers/{customer_id}/reset_portal_url`, but is
+         * otherwise the same as [CustomerServiceAsync.resetPortalUrl].
+         */
+        fun resetPortalUrl(customerId: String): CompletableFuture<HttpResponseFor<Customer>> =
+            resetPortalUrl(customerId, CustomerResetPortalUrlParams.none())
+
+        /** @see resetPortalUrl */
+        fun resetPortalUrl(
+            customerId: String,
+            params: CustomerResetPortalUrlParams = CustomerResetPortalUrlParams.none(),
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): CompletableFuture<HttpResponseFor<Customer>> =
+            resetPortalUrl(params.toBuilder().customerId(customerId).build(), requestOptions)
+
+        /** @see resetPortalUrl */
+        fun resetPortalUrl(
+            customerId: String,
+            params: CustomerResetPortalUrlParams = CustomerResetPortalUrlParams.none(),
+        ): CompletableFuture<HttpResponseFor<Customer>> =
+            resetPortalUrl(customerId, params, RequestOptions.none())
+
+        /** @see resetPortalUrl */
+        fun resetPortalUrl(
+            params: CustomerResetPortalUrlParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): CompletableFuture<HttpResponseFor<Customer>>
+
+        /** @see resetPortalUrl */
+        fun resetPortalUrl(
+            params: CustomerResetPortalUrlParams
+        ): CompletableFuture<HttpResponseFor<Customer>> =
+            resetPortalUrl(params, RequestOptions.none())
+
+        /** @see resetPortalUrl */
+        fun resetPortalUrl(
+            customerId: String,
+            requestOptions: RequestOptions,
+        ): CompletableFuture<HttpResponseFor<Customer>> =
+            resetPortalUrl(customerId, CustomerResetPortalUrlParams.none(), requestOptions)
+
+        /**
+         * Returns a raw HTTP response for `post
+         * /customers/external_customer_id/{external_customer_id}/reset_portal_url`, but is
+         * otherwise the same as [CustomerServiceAsync.resetPortalUrlByExternalId].
+         */
+        fun resetPortalUrlByExternalId(
+            externalCustomerId: String
+        ): CompletableFuture<HttpResponseFor<Customer>> =
+            resetPortalUrlByExternalId(
+                externalCustomerId,
+                CustomerResetPortalUrlByExternalIdParams.none(),
+            )
+
+        /** @see resetPortalUrlByExternalId */
+        fun resetPortalUrlByExternalId(
+            externalCustomerId: String,
+            params: CustomerResetPortalUrlByExternalIdParams =
+                CustomerResetPortalUrlByExternalIdParams.none(),
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): CompletableFuture<HttpResponseFor<Customer>> =
+            resetPortalUrlByExternalId(
+                params.toBuilder().externalCustomerId(externalCustomerId).build(),
+                requestOptions,
+            )
+
+        /** @see resetPortalUrlByExternalId */
+        fun resetPortalUrlByExternalId(
+            externalCustomerId: String,
+            params: CustomerResetPortalUrlByExternalIdParams =
+                CustomerResetPortalUrlByExternalIdParams.none(),
+        ): CompletableFuture<HttpResponseFor<Customer>> =
+            resetPortalUrlByExternalId(externalCustomerId, params, RequestOptions.none())
+
+        /** @see resetPortalUrlByExternalId */
+        fun resetPortalUrlByExternalId(
+            params: CustomerResetPortalUrlByExternalIdParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): CompletableFuture<HttpResponseFor<Customer>>
+
+        /** @see resetPortalUrlByExternalId */
+        fun resetPortalUrlByExternalId(
+            params: CustomerResetPortalUrlByExternalIdParams
+        ): CompletableFuture<HttpResponseFor<Customer>> =
+            resetPortalUrlByExternalId(params, RequestOptions.none())
+
+        /** @see resetPortalUrlByExternalId */
+        fun resetPortalUrlByExternalId(
+            externalCustomerId: String,
+            requestOptions: RequestOptions,
+        ): CompletableFuture<HttpResponseFor<Customer>> =
+            resetPortalUrlByExternalId(
+                externalCustomerId,
+                CustomerResetPortalUrlByExternalIdParams.none(),
                 requestOptions,
             )
 

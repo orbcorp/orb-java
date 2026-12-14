@@ -345,6 +345,34 @@ internal class CustomerServiceTest {
     }
 
     @Test
+    fun resetPortalUrl() {
+        val client =
+            OrbOkHttpClient.builder()
+                .baseUrl(TestServerExtension.BASE_URL)
+                .apiKey("My API Key")
+                .build()
+        val customerService = client.customers()
+
+        val customer = customerService.resetPortalUrl("customer_id")
+
+        customer.validate()
+    }
+
+    @Test
+    fun resetPortalUrlByExternalId() {
+        val client =
+            OrbOkHttpClient.builder()
+                .baseUrl(TestServerExtension.BASE_URL)
+                .apiKey("My API Key")
+                .build()
+        val customerService = client.customers()
+
+        val customer = customerService.resetPortalUrlByExternalId("external_customer_id")
+
+        customer.validate()
+    }
+
+    @Test
     fun syncPaymentMethodsFromGateway() {
         val client =
             OrbOkHttpClient.builder()

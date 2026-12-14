@@ -29,6 +29,8 @@ import com.withorb.api.models.CustomerFetchParams
 import com.withorb.api.models.CustomerListPageAsync
 import com.withorb.api.models.CustomerListPageResponse
 import com.withorb.api.models.CustomerListParams
+import com.withorb.api.models.CustomerResetPortalUrlByExternalIdParams
+import com.withorb.api.models.CustomerResetPortalUrlParams
 import com.withorb.api.models.CustomerSyncPaymentMethodsFromGatewayByExternalCustomerIdParams
 import com.withorb.api.models.CustomerSyncPaymentMethodsFromGatewayParams
 import com.withorb.api.models.CustomerUpdateByExternalIdParams
@@ -211,6 +213,22 @@ class CustomerServiceAsyncImpl internal constructor(private val clientOptions: C
     ): CompletableFuture<Customer> =
         // get /customers/external_customer_id/{external_customer_id}
         withRawResponse().fetchByExternalId(params, requestOptions).thenApply { it.parse() }
+
+    override fun resetPortalUrl(
+        params: CustomerResetPortalUrlParams,
+        requestOptions: RequestOptions,
+    ): CompletableFuture<Customer> =
+        // post /customers/{customer_id}/reset_portal_url
+        withRawResponse().resetPortalUrl(params, requestOptions).thenApply { it.parse() }
+
+    override fun resetPortalUrlByExternalId(
+        params: CustomerResetPortalUrlByExternalIdParams,
+        requestOptions: RequestOptions,
+    ): CompletableFuture<Customer> =
+        // post /customers/external_customer_id/{external_customer_id}/reset_portal_url
+        withRawResponse().resetPortalUrlByExternalId(params, requestOptions).thenApply {
+            it.parse()
+        }
 
     override fun syncPaymentMethodsFromGateway(
         params: CustomerSyncPaymentMethodsFromGatewayParams,
@@ -595,6 +613,79 @@ class CustomerServiceAsyncImpl internal constructor(private val clientOptions: C
                     errorHandler.handle(response).parseable {
                         response
                             .use { fetchByExternalIdHandler.handle(it) }
+                            .also {
+                                if (requestOptions.responseValidation!!) {
+                                    it.validate()
+                                }
+                            }
+                    }
+                }
+        }
+
+        private val resetPortalUrlHandler: Handler<Customer> =
+            jsonHandler<Customer>(clientOptions.jsonMapper)
+
+        override fun resetPortalUrl(
+            params: CustomerResetPortalUrlParams,
+            requestOptions: RequestOptions,
+        ): CompletableFuture<HttpResponseFor<Customer>> {
+            // We check here instead of in the params builder because this can be specified
+            // positionally or in the params class.
+            checkRequired("customerId", params.customerId().getOrNull())
+            val request =
+                HttpRequest.builder()
+                    .method(HttpMethod.POST)
+                    .baseUrl(clientOptions.baseUrl())
+                    .addPathSegments("customers", params._pathParam(0), "reset_portal_url")
+                    .apply { params._body().ifPresent { body(json(clientOptions.jsonMapper, it)) } }
+                    .build()
+                    .prepareAsync(clientOptions, params)
+            val requestOptions = requestOptions.applyDefaults(RequestOptions.from(clientOptions))
+            return request
+                .thenComposeAsync { clientOptions.httpClient.executeAsync(it, requestOptions) }
+                .thenApply { response ->
+                    errorHandler.handle(response).parseable {
+                        response
+                            .use { resetPortalUrlHandler.handle(it) }
+                            .also {
+                                if (requestOptions.responseValidation!!) {
+                                    it.validate()
+                                }
+                            }
+                    }
+                }
+        }
+
+        private val resetPortalUrlByExternalIdHandler: Handler<Customer> =
+            jsonHandler<Customer>(clientOptions.jsonMapper)
+
+        override fun resetPortalUrlByExternalId(
+            params: CustomerResetPortalUrlByExternalIdParams,
+            requestOptions: RequestOptions,
+        ): CompletableFuture<HttpResponseFor<Customer>> {
+            // We check here instead of in the params builder because this can be specified
+            // positionally or in the params class.
+            checkRequired("externalCustomerId", params.externalCustomerId().getOrNull())
+            val request =
+                HttpRequest.builder()
+                    .method(HttpMethod.POST)
+                    .baseUrl(clientOptions.baseUrl())
+                    .addPathSegments(
+                        "customers",
+                        "external_customer_id",
+                        params._pathParam(0),
+                        "reset_portal_url",
+                    )
+                    .apply { params._body().ifPresent { body(json(clientOptions.jsonMapper, it)) } }
+                    .build()
+                    .prepareAsync(clientOptions, params)
+            val requestOptions = requestOptions.applyDefaults(RequestOptions.from(clientOptions))
+            return request
+                .thenComposeAsync { clientOptions.httpClient.executeAsync(it, requestOptions) }
+                .thenApply { response ->
+                    errorHandler.handle(response).parseable {
+                        response
+                            .use { resetPortalUrlByExternalIdHandler.handle(it) }
                             .also {
                                 if (requestOptions.responseValidation!!) {
                                     it.validate()
