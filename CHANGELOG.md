@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.67.1](https://github.com/orbcorp/orb-java/compare/v1.67.0...v1.67.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **api:** Clarify customer deletion blocked by issued invoices in live mode only ([60ac2ff](https://github.com/orbcorp/orb-java/commit/60ac2fff5a7442a32925604a3b5993952ae87e1d))
+
 ## [1.67.0](https://github.com/orbcorp/orb-java/compare/v1.66.0...v1.67.0) (2026-12-14)
 
 
