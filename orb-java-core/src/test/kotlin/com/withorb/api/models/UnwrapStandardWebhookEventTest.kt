@@ -78,7 +78,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -232,7 +231,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -435,7 +433,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -748,7 +745,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -1124,7 +1120,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -1495,7 +1490,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -1865,7 +1859,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -2197,7 +2190,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -2496,7 +2488,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -2864,7 +2855,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -3303,7 +3293,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -3744,7 +3733,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -4151,7 +4139,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -4656,7 +4643,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -5294,7 +5280,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -5935,7 +5920,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -6578,7 +6562,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -7139,7 +7122,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -7456,7 +7438,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -7604,7 +7585,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -7757,7 +7737,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -7908,7 +7887,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -8221,7 +8199,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -8723,7 +8700,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -9090,7 +9066,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -9270,7 +9245,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -9591,7 +9565,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -10096,7 +10069,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -10597,7 +10569,6 @@ internal class UnwrapStandardWebhookEventTest {
             .contains(invoiceDunningScheduleReset)
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -11097,7 +11068,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted())
             .contains(invoiceDunningScheduleStepExecuted)
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -11875,7 +11845,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).contains(invoiceEdited)
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -12454,174 +12423,6 @@ internal class UnwrapStandardWebhookEventTest {
     }
 
     @Test
-    fun ofInvoiceInvoiceDateElapsed() {
-        val invoiceInvoiceDateElapsed =
-            InvoiceInvoiceDateElapsedStandardWebhookEvent.builder()
-                .id("id")
-                .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
-                .invoice(
-                    InvoiceInvoiceDateElapsedStandardWebhookEvent.Invoice.builder()
-                        .id("id")
-                        .customer(
-                            CustomerMinified.builder()
-                                .id("id")
-                                .externalCustomerId("external_customer_id")
-                                .build()
-                        )
-                        .invoiceNumber("invoice_number")
-                        .status(InvoiceInvoiceDateElapsedStandardWebhookEvent.Invoice.Status.ISSUED)
-                        .subscription(SubscriptionMinified.builder().id("VDGsT23osdLb84KD").build())
-                        .build()
-                )
-                .payloadStyle(InvoiceInvoiceDateElapsedStandardWebhookEvent.PayloadStyle.EXPANDED)
-                .properties(
-                    InvoiceInvoiceDateElapsedStandardWebhookEvent.Properties.builder()
-                        .invoiceDate(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
-                        .build()
-                )
-                .type(
-                    InvoiceInvoiceDateElapsedStandardWebhookEvent.Type.INVOICE_INVOICE_DATE_ELAPSED
-                )
-                .build()
-
-        val unwrapStandardWebhookEvent =
-            UnwrapStandardWebhookEvent.ofInvoiceInvoiceDateElapsed(invoiceInvoiceDateElapsed)
-
-        assertThat(unwrapStandardWebhookEvent.backfillReflected()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.backfillReverted()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.billableMetricEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.creditBlockAccountingSyncFailed()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.creditBlockAccountingSyncSucceeded()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.creditNoteAccountingSyncFailed()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.creditNoteAccountingSyncSucceeded()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.creditNoteIssued()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.creditNoteMarkedAsVoid()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.customerAccountingSyncFailed()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.customerAccountingSyncSucceeded()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.customerBalanceTransactionCreated()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.customerCreated()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.customerCreditBalanceDepleted()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.customerCreditBalanceDropped()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.customerCreditBalanceRecovered()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.customerCreditLedgerIncremented()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.customerEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.dataExportsTransferError()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.dataExportsTransferSuccess()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.eventUnmatchedEvent()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.ingestionUnmatchedCustomerIds()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceAccountingSyncFailed()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceAccountingSyncSucceeded()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceAutomationScheduleStepExecuted()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceCostDataExported()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleCreated()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleEnded()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed())
-            .contains(invoiceInvoiceDateElapsed)
-        assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceManuallyMarkedAsPaid()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceManuallyMarkedAsVoid()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoicePaymentFailed()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoicePaymentProcessing()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoicePaymentSucceeded()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceSyncFailed()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceSyncSucceeded()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceUndoMarkAsPaid()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceDueDateRecalculationCanceled()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceDueDateRecalculationCompleted()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceDueDateRecalculationStarted()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.metricEventsDroppedByWatermark()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.paymentMethodCreated()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.paymentMethodDeleted()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.planCreated()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.planDefaultVersionSet()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.planEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.planVersionCreated()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.priceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.resourceEventTest()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.salesOrderAccountingSyncFailed()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.salesOrderAccountingSyncSucceeded()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.subscriptionAccountingSyncFailed()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.subscriptionAccountingSyncSucceeded()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.subscriptionAlertDisabled()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.subscriptionCancellationScheduled()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.subscriptionCancellationUnscheduled()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.subscriptionCostExceeded()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.subscriptionCreated()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.subscriptionEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.subscriptionEnded()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.subscriptionFixedFeeQuantityUpdated()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.subscriptionGroupedCostExceeded()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.subscriptionInvoicingThresholdExceeded()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.subscriptionLicenseAllocationReset()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.subscriptionLicenseBalanceThresholdReached()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.subscriptionPlanChangeScheduled()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.subscriptionPlanChanged()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.subscriptionPlanVersionChangeScheduled()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.subscriptionPlanVersionChanged()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.subscriptionSpendExceeded()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.subscriptionStarted()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.subscriptionTrialEnded()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.subscriptionUsageExceeded()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.transactionAccountingSyncFailed()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.transactionAccountingSyncSucceeded()).isEmpty
-    }
-
-    @Test
-    fun ofInvoiceInvoiceDateElapsedRoundtrip() {
-        val jsonMapper = jsonMapper()
-        val unwrapStandardWebhookEvent =
-            UnwrapStandardWebhookEvent.ofInvoiceInvoiceDateElapsed(
-                InvoiceInvoiceDateElapsedStandardWebhookEvent.builder()
-                    .id("id")
-                    .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
-                    .invoice(
-                        InvoiceInvoiceDateElapsedStandardWebhookEvent.Invoice.builder()
-                            .id("id")
-                            .customer(
-                                CustomerMinified.builder()
-                                    .id("id")
-                                    .externalCustomerId("external_customer_id")
-                                    .build()
-                            )
-                            .invoiceNumber("invoice_number")
-                            .status(
-                                InvoiceInvoiceDateElapsedStandardWebhookEvent.Invoice.Status.ISSUED
-                            )
-                            .subscription(
-                                SubscriptionMinified.builder().id("VDGsT23osdLb84KD").build()
-                            )
-                            .build()
-                    )
-                    .payloadStyle(
-                        InvoiceInvoiceDateElapsedStandardWebhookEvent.PayloadStyle.EXPANDED
-                    )
-                    .properties(
-                        InvoiceInvoiceDateElapsedStandardWebhookEvent.Properties.builder()
-                            .invoiceDate(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
-                            .build()
-                    )
-                    .type(
-                        InvoiceInvoiceDateElapsedStandardWebhookEvent.Type
-                            .INVOICE_INVOICE_DATE_ELAPSED
-                    )
-                    .build()
-            )
-
-        val roundtrippedUnwrapStandardWebhookEvent =
-            jsonMapper.readValue(
-                jsonMapper.writeValueAsString(unwrapStandardWebhookEvent),
-                jacksonTypeRef<UnwrapStandardWebhookEvent>(),
-            )
-
-        assertThat(roundtrippedUnwrapStandardWebhookEvent).isEqualTo(unwrapStandardWebhookEvent)
-    }
-
-    @Test
     fun ofInvoiceIssueFailed() {
         val invoiceIssueFailed =
             InvoiceIssueFailedStandardWebhookEvent.builder()
@@ -12816,7 +12617,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).contains(invoiceIssueFailed)
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -13238,7 +13038,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).contains(invoiceIssued)
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -13660,7 +13459,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).contains(invoiceIssuedSummary)
@@ -14098,7 +13896,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -14545,7 +14342,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -14984,7 +14780,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -15417,7 +15212,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -15858,7 +15652,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -16292,7 +16085,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -16720,7 +16512,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -17145,7 +16936,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -17430,7 +17220,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -17574,7 +17363,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -17718,7 +17506,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -17863,7 +17650,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -18011,7 +17797,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -18160,7 +17945,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -18302,7 +18086,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -18443,7 +18226,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -18906,7 +18688,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -19383,7 +19164,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -19659,7 +19439,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -19931,7 +19710,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -20245,7 +20023,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -20754,7 +20531,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -21145,7 +20921,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -21411,7 +21186,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -21751,7 +21525,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -22074,7 +21847,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -22289,7 +22061,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -22608,7 +22379,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -22919,7 +22689,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -23121,7 +22890,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -23323,7 +23091,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -23526,7 +23293,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -23859,7 +23625,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -24194,7 +23959,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -24408,7 +24172,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -24755,7 +24518,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -25102,7 +24864,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -25307,7 +25068,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -25519,7 +25279,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -25741,7 +25500,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -26062,7 +25820,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -26374,7 +26131,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -26558,7 +26314,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -26867,7 +26622,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -27203,7 +26957,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
@@ -27429,7 +27182,6 @@ internal class UnwrapStandardWebhookEventTest {
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleReset()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceDunningScheduleStepExecuted()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceEdited()).isEmpty
-        assertThat(unwrapStandardWebhookEvent.invoiceInvoiceDateElapsed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssueFailed()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssued()).isEmpty
         assertThat(unwrapStandardWebhookEvent.invoiceIssuedSummary()).isEmpty
