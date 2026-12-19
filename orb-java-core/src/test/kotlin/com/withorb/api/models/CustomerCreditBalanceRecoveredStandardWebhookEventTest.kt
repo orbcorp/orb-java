@@ -121,6 +121,33 @@ internal class CustomerCreditBalanceRecoveredStandardWebhookEventTest {
                                 .providerType("provider_type")
                                 .build()
                         )
+                        .invoicingProviderConfiguration(
+                            Customer.InvoicingProviderConfiguration.builder()
+                                .addInvoicingProvider(
+                                    Customer.InvoicingProviderConfiguration.InvoicingProvider
+                                        .builder()
+                                        .providerType(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .ProviderType
+                                                .STRIPE
+                                        )
+                                        .addCustomField(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .CustomField
+                                                .builder()
+                                                .name("x")
+                                                .value("x")
+                                                .build()
+                                        )
+                                        .footer("x")
+                                        .addPaymentMethodType("string")
+                                        .renderingTemplate("x")
+                                        .build()
+                                )
+                                .build()
+                        )
                         .paymentConfiguration(
                             Customer.PaymentConfiguration.builder()
                                 .addPaymentProvider(
@@ -381,6 +408,30 @@ internal class CustomerCreditBalanceRecoveredStandardWebhookEventTest {
                             .externalPaymentMethodId("external_payment_method_id")
                             .paymentMethodType(Customer.DefaultPaymentMethod.PaymentMethodType.CARD)
                             .providerType("provider_type")
+                            .build()
+                    )
+                    .invoicingProviderConfiguration(
+                        Customer.InvoicingProviderConfiguration.builder()
+                            .addInvoicingProvider(
+                                Customer.InvoicingProviderConfiguration.InvoicingProvider.builder()
+                                    .providerType(
+                                        Customer.InvoicingProviderConfiguration.InvoicingProvider
+                                            .ProviderType
+                                            .STRIPE
+                                    )
+                                    .addCustomField(
+                                        Customer.InvoicingProviderConfiguration.InvoicingProvider
+                                            .CustomField
+                                            .builder()
+                                            .name("x")
+                                            .value("x")
+                                            .build()
+                                    )
+                                    .footer("x")
+                                    .addPaymentMethodType("string")
+                                    .renderingTemplate("x")
+                                    .build()
+                            )
                             .build()
                     )
                     .paymentConfiguration(
@@ -648,6 +699,33 @@ internal class CustomerCreditBalanceRecoveredStandardWebhookEventTest {
                                     Customer.DefaultPaymentMethod.PaymentMethodType.CARD
                                 )
                                 .providerType("provider_type")
+                                .build()
+                        )
+                        .invoicingProviderConfiguration(
+                            Customer.InvoicingProviderConfiguration.builder()
+                                .addInvoicingProvider(
+                                    Customer.InvoicingProviderConfiguration.InvoicingProvider
+                                        .builder()
+                                        .providerType(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .ProviderType
+                                                .STRIPE
+                                        )
+                                        .addCustomField(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .CustomField
+                                                .builder()
+                                                .name("x")
+                                                .value("x")
+                                                .build()
+                                        )
+                                        .footer("x")
+                                        .addPaymentMethodType("string")
+                                        .renderingTemplate("x")
+                                        .build()
+                                )
                                 .build()
                         )
                         .paymentConfiguration(

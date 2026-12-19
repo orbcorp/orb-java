@@ -156,6 +156,20 @@ private constructor(
     fun hierarchy(): Optional<CustomerHierarchyConfig> = body.hierarchy()
 
     /**
+     * Settings Orb passes to a third-party invoicing provider (currently Stripe Invoicing) when it
+     * creates this customer's invoices there. Only used when the customer's `payment_provider` is
+     * `stripe_invoice`; it has no effect on invoices issued through Orb Invoicing. Applies to
+     * invoices synced after it's set. To limit the payment methods Orb uses when it collects
+     * payment itself, use `payment_configuration`. Replaces the customer's current invoicing
+     * provider configuration; pass `null` to clear it.
+     *
+     * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the server
+     *   responded with an unexpected value).
+     */
+    fun invoicingProviderConfiguration(): Optional<InvoicingProviderConfiguration> =
+        body.invoicingProviderConfiguration()
+
+    /**
      * User-specified key/value pairs for the resource. Individual keys can be removed by setting
      * the value to `null`, and the entire metadata mapping can be cleared by setting `metadata` to
      * `null`.
@@ -475,6 +489,15 @@ private constructor(
      * Unlike [hierarchy], this method doesn't throw if the JSON field has an unexpected type.
      */
     fun _hierarchy(): JsonField<CustomerHierarchyConfig> = body._hierarchy()
+
+    /**
+     * Returns the raw JSON value of [invoicingProviderConfiguration].
+     *
+     * Unlike [invoicingProviderConfiguration], this method doesn't throw if the JSON field has an
+     * unexpected type.
+     */
+    fun _invoicingProviderConfiguration(): JsonField<InvoicingProviderConfiguration> =
+        body._invoicingProviderConfiguration()
 
     /**
      * Returns the raw JSON value of [metadata].
@@ -886,6 +909,37 @@ private constructor(
         fun hierarchy(hierarchy: JsonField<CustomerHierarchyConfig>) = apply {
             body.hierarchy(hierarchy)
         }
+
+        /**
+         * Settings Orb passes to a third-party invoicing provider (currently Stripe Invoicing) when
+         * it creates this customer's invoices there. Only used when the customer's
+         * `payment_provider` is `stripe_invoice`; it has no effect on invoices issued through Orb
+         * Invoicing. Applies to invoices synced after it's set. To limit the payment methods Orb
+         * uses when it collects payment itself, use `payment_configuration`. Replaces the
+         * customer's current invoicing provider configuration; pass `null` to clear it.
+         */
+        fun invoicingProviderConfiguration(
+            invoicingProviderConfiguration: InvoicingProviderConfiguration?
+        ) = apply { body.invoicingProviderConfiguration(invoicingProviderConfiguration) }
+
+        /**
+         * Alias for calling [Builder.invoicingProviderConfiguration] with
+         * `invoicingProviderConfiguration.orElse(null)`.
+         */
+        fun invoicingProviderConfiguration(
+            invoicingProviderConfiguration: Optional<InvoicingProviderConfiguration>
+        ) = invoicingProviderConfiguration(invoicingProviderConfiguration.getOrNull())
+
+        /**
+         * Sets [Builder.invoicingProviderConfiguration] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.invoicingProviderConfiguration] with a well-typed
+         * [InvoicingProviderConfiguration] value instead. This method is primarily for setting the
+         * field to an undocumented or not yet supported value.
+         */
+        fun invoicingProviderConfiguration(
+            invoicingProviderConfiguration: JsonField<InvoicingProviderConfiguration>
+        ) = apply { body.invoicingProviderConfiguration(invoicingProviderConfiguration) }
 
         /**
          * User-specified key/value pairs for the resource. Individual keys can be removed by
@@ -1508,6 +1562,7 @@ private constructor(
         private val emailDelivery: JsonField<Boolean>,
         private val externalCustomerId: JsonField<String>,
         private val hierarchy: JsonField<CustomerHierarchyConfig>,
+        private val invoicingProviderConfiguration: JsonField<InvoicingProviderConfiguration>,
         private val metadata: JsonField<Metadata>,
         private val name: JsonField<String>,
         private val paymentConfiguration: JsonField<PaymentConfiguration>,
@@ -1558,6 +1613,10 @@ private constructor(
             @JsonProperty("hierarchy")
             @ExcludeMissing
             hierarchy: JsonField<CustomerHierarchyConfig> = JsonMissing.of(),
+            @JsonProperty("invoicing_provider_configuration")
+            @ExcludeMissing
+            invoicingProviderConfiguration: JsonField<InvoicingProviderConfiguration> =
+                JsonMissing.of(),
             @JsonProperty("metadata")
             @ExcludeMissing
             metadata: JsonField<Metadata> = JsonMissing.of(),
@@ -1599,6 +1658,7 @@ private constructor(
             emailDelivery,
             externalCustomerId,
             hierarchy,
+            invoicingProviderConfiguration,
             metadata,
             name,
             paymentConfiguration,
@@ -1719,6 +1779,20 @@ private constructor(
          *   server responded with an unexpected value).
          */
         fun hierarchy(): Optional<CustomerHierarchyConfig> = hierarchy.getOptional("hierarchy")
+
+        /**
+         * Settings Orb passes to a third-party invoicing provider (currently Stripe Invoicing) when
+         * it creates this customer's invoices there. Only used when the customer's
+         * `payment_provider` is `stripe_invoice`; it has no effect on invoices issued through Orb
+         * Invoicing. Applies to invoices synced after it's set. To limit the payment methods Orb
+         * uses when it collects payment itself, use `payment_configuration`. Replaces the
+         * customer's current invoicing provider configuration; pass `null` to clear it.
+         *
+         * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the
+         *   server responded with an unexpected value).
+         */
+        fun invoicingProviderConfiguration(): Optional<InvoicingProviderConfiguration> =
+            invoicingProviderConfiguration.getOptional("invoicing_provider_configuration")
 
         /**
          * User-specified key/value pairs for the resource. Individual keys can be removed by
@@ -2073,6 +2147,17 @@ private constructor(
         fun _hierarchy(): JsonField<CustomerHierarchyConfig> = hierarchy
 
         /**
+         * Returns the raw JSON value of [invoicingProviderConfiguration].
+         *
+         * Unlike [invoicingProviderConfiguration], this method doesn't throw if the JSON field has
+         * an unexpected type.
+         */
+        @JsonProperty("invoicing_provider_configuration")
+        @ExcludeMissing
+        fun _invoicingProviderConfiguration(): JsonField<InvoicingProviderConfiguration> =
+            invoicingProviderConfiguration
+
+        /**
          * Returns the raw JSON value of [metadata].
          *
          * Unlike [metadata], this method doesn't throw if the JSON field has an unexpected type.
@@ -2196,6 +2281,8 @@ private constructor(
             private var emailDelivery: JsonField<Boolean> = JsonMissing.of()
             private var externalCustomerId: JsonField<String> = JsonMissing.of()
             private var hierarchy: JsonField<CustomerHierarchyConfig> = JsonMissing.of()
+            private var invoicingProviderConfiguration: JsonField<InvoicingProviderConfiguration> =
+                JsonMissing.of()
             private var metadata: JsonField<Metadata> = JsonMissing.of()
             private var name: JsonField<String> = JsonMissing.of()
             private var paymentConfiguration: JsonField<PaymentConfiguration> = JsonMissing.of()
@@ -2223,6 +2310,7 @@ private constructor(
                 emailDelivery = body.emailDelivery
                 externalCustomerId = body.externalCustomerId
                 hierarchy = body.hierarchy
+                invoicingProviderConfiguration = body.invoicingProviderConfiguration
                 metadata = body.metadata
                 name = body.name
                 paymentConfiguration = body.paymentConfiguration
@@ -2526,6 +2614,38 @@ private constructor(
             fun hierarchy(hierarchy: JsonField<CustomerHierarchyConfig>) = apply {
                 this.hierarchy = hierarchy
             }
+
+            /**
+             * Settings Orb passes to a third-party invoicing provider (currently Stripe Invoicing)
+             * when it creates this customer's invoices there. Only used when the customer's
+             * `payment_provider` is `stripe_invoice`; it has no effect on invoices issued through
+             * Orb Invoicing. Applies to invoices synced after it's set. To limit the payment
+             * methods Orb uses when it collects payment itself, use `payment_configuration`.
+             * Replaces the customer's current invoicing provider configuration; pass `null` to
+             * clear it.
+             */
+            fun invoicingProviderConfiguration(
+                invoicingProviderConfiguration: InvoicingProviderConfiguration?
+            ) = invoicingProviderConfiguration(JsonField.ofNullable(invoicingProviderConfiguration))
+
+            /**
+             * Alias for calling [Builder.invoicingProviderConfiguration] with
+             * `invoicingProviderConfiguration.orElse(null)`.
+             */
+            fun invoicingProviderConfiguration(
+                invoicingProviderConfiguration: Optional<InvoicingProviderConfiguration>
+            ) = invoicingProviderConfiguration(invoicingProviderConfiguration.getOrNull())
+
+            /**
+             * Sets [Builder.invoicingProviderConfiguration] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.invoicingProviderConfiguration] with a well-typed
+             * [InvoicingProviderConfiguration] value instead. This method is primarily for setting
+             * the field to an undocumented or not yet supported value.
+             */
+            fun invoicingProviderConfiguration(
+                invoicingProviderConfiguration: JsonField<InvoicingProviderConfiguration>
+            ) = apply { this.invoicingProviderConfiguration = invoicingProviderConfiguration }
 
             /**
              * User-specified key/value pairs for the resource. Individual keys can be removed by
@@ -3041,6 +3161,7 @@ private constructor(
                     emailDelivery,
                     externalCustomerId,
                     hierarchy,
+                    invoicingProviderConfiguration,
                     metadata,
                     name,
                     paymentConfiguration,
@@ -3083,6 +3204,7 @@ private constructor(
             emailDelivery()
             externalCustomerId()
             hierarchy().ifPresent { it.validate() }
+            invoicingProviderConfiguration().ifPresent { it.validate() }
             metadata().ifPresent { it.validate() }
             name()
             paymentConfiguration().ifPresent { it.validate() }
@@ -3124,6 +3246,7 @@ private constructor(
                 (if (emailDelivery.asKnown().isPresent) 1 else 0) +
                 (if (externalCustomerId.asKnown().isPresent) 1 else 0) +
                 (hierarchy.asKnown().getOrNull()?.validity() ?: 0) +
+                (invoicingProviderConfiguration.asKnown().getOrNull()?.validity() ?: 0) +
                 (metadata.asKnown().getOrNull()?.validity() ?: 0) +
                 (if (name.asKnown().isPresent) 1 else 0) +
                 (paymentConfiguration.asKnown().getOrNull()?.validity() ?: 0) +
@@ -3153,6 +3276,7 @@ private constructor(
                 emailDelivery == other.emailDelivery &&
                 externalCustomerId == other.externalCustomerId &&
                 hierarchy == other.hierarchy &&
+                invoicingProviderConfiguration == other.invoicingProviderConfiguration &&
                 metadata == other.metadata &&
                 name == other.name &&
                 paymentConfiguration == other.paymentConfiguration &&
@@ -3180,6 +3304,7 @@ private constructor(
                 emailDelivery,
                 externalCustomerId,
                 hierarchy,
+                invoicingProviderConfiguration,
                 metadata,
                 name,
                 paymentConfiguration,
@@ -3197,7 +3322,997 @@ private constructor(
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "Body{accountingSyncConfiguration=$accountingSyncConfiguration, additionalEmails=$additionalEmails, autoCollection=$autoCollection, autoIssuance=$autoIssuance, billingAddress=$billingAddress, billingEntityId=$billingEntityId, currency=$currency, defaultPaymentMethodId=$defaultPaymentMethodId, email=$email, emailDelivery=$emailDelivery, externalCustomerId=$externalCustomerId, hierarchy=$hierarchy, metadata=$metadata, name=$name, paymentConfiguration=$paymentConfiguration, paymentProvider=$paymentProvider, paymentProviderId=$paymentProviderId, reportingConfiguration=$reportingConfiguration, shippingAddress=$shippingAddress, taxConfiguration=$taxConfiguration, taxId=$taxId, taxIds=$taxIds, additionalProperties=$additionalProperties}"
+            "Body{accountingSyncConfiguration=$accountingSyncConfiguration, additionalEmails=$additionalEmails, autoCollection=$autoCollection, autoIssuance=$autoIssuance, billingAddress=$billingAddress, billingEntityId=$billingEntityId, currency=$currency, defaultPaymentMethodId=$defaultPaymentMethodId, email=$email, emailDelivery=$emailDelivery, externalCustomerId=$externalCustomerId, hierarchy=$hierarchy, invoicingProviderConfiguration=$invoicingProviderConfiguration, metadata=$metadata, name=$name, paymentConfiguration=$paymentConfiguration, paymentProvider=$paymentProvider, paymentProviderId=$paymentProviderId, reportingConfiguration=$reportingConfiguration, shippingAddress=$shippingAddress, taxConfiguration=$taxConfiguration, taxId=$taxId, taxIds=$taxIds, additionalProperties=$additionalProperties}"
+    }
+
+    /**
+     * Settings Orb passes to a third-party invoicing provider (currently Stripe Invoicing) when it
+     * creates this customer's invoices there. Only used when the customer's `payment_provider` is
+     * `stripe_invoice`; it has no effect on invoices issued through Orb Invoicing. Applies to
+     * invoices synced after it's set. To limit the payment methods Orb uses when it collects
+     * payment itself, use `payment_configuration`. Replaces the customer's current invoicing
+     * provider configuration; pass `null` to clear it.
+     */
+    class InvoicingProviderConfiguration
+    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+    private constructor(
+        private val invoicingProviders: JsonField<List<InvoicingProvider>>,
+        private val additionalProperties: MutableMap<String, JsonValue>,
+    ) {
+
+        @JsonCreator
+        private constructor(
+            @JsonProperty("invoicing_providers")
+            @ExcludeMissing
+            invoicingProviders: JsonField<List<InvoicingProvider>> = JsonMissing.of()
+        ) : this(invoicingProviders, mutableMapOf())
+
+        /**
+         * Settings for each third-party invoicing provider. Each provider can appear at most once.
+         *
+         * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the
+         *   server responded with an unexpected value).
+         */
+        fun invoicingProviders(): Optional<List<InvoicingProvider>> =
+            invoicingProviders.getOptional("invoicing_providers")
+
+        /**
+         * Returns the raw JSON value of [invoicingProviders].
+         *
+         * Unlike [invoicingProviders], this method doesn't throw if the JSON field has an
+         * unexpected type.
+         */
+        @JsonProperty("invoicing_providers")
+        @ExcludeMissing
+        fun _invoicingProviders(): JsonField<List<InvoicingProvider>> = invoicingProviders
+
+        @JsonAnySetter
+        private fun putAdditionalProperty(key: String, value: JsonValue) {
+            additionalProperties.put(key, value)
+        }
+
+        @JsonAnyGetter
+        @ExcludeMissing
+        fun _additionalProperties(): Map<String, JsonValue> =
+            Collections.unmodifiableMap(additionalProperties)
+
+        fun toBuilder() = Builder().from(this)
+
+        companion object {
+
+            /**
+             * Returns a mutable builder for constructing an instance of
+             * [InvoicingProviderConfiguration].
+             */
+            @JvmStatic fun builder() = Builder()
+        }
+
+        /** A builder for [InvoicingProviderConfiguration]. */
+        class Builder internal constructor() {
+
+            private var invoicingProviders: JsonField<MutableList<InvoicingProvider>>? = null
+            private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+            @JvmSynthetic
+            internal fun from(invoicingProviderConfiguration: InvoicingProviderConfiguration) =
+                apply {
+                    invoicingProviders =
+                        invoicingProviderConfiguration.invoicingProviders.map { it.toMutableList() }
+                    additionalProperties =
+                        invoicingProviderConfiguration.additionalProperties.toMutableMap()
+                }
+
+            /**
+             * Settings for each third-party invoicing provider. Each provider can appear at most
+             * once.
+             */
+            fun invoicingProviders(invoicingProviders: List<InvoicingProvider>) =
+                invoicingProviders(JsonField.of(invoicingProviders))
+
+            /**
+             * Sets [Builder.invoicingProviders] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.invoicingProviders] with a well-typed
+             * `List<InvoicingProvider>` value instead. This method is primarily for setting the
+             * field to an undocumented or not yet supported value.
+             */
+            fun invoicingProviders(invoicingProviders: JsonField<List<InvoicingProvider>>) = apply {
+                this.invoicingProviders = invoicingProviders.map { it.toMutableList() }
+            }
+
+            /**
+             * Adds a single [InvoicingProvider] to [invoicingProviders].
+             *
+             * @throws IllegalStateException if the field was previously set to a non-list.
+             */
+            fun addInvoicingProvider(invoicingProvider: InvoicingProvider) = apply {
+                invoicingProviders =
+                    (invoicingProviders ?: JsonField.of(mutableListOf())).also {
+                        checkKnown("invoicingProviders", it).add(invoicingProvider)
+                    }
+            }
+
+            fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                this.additionalProperties.clear()
+                putAllAdditionalProperties(additionalProperties)
+            }
+
+            fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                additionalProperties.put(key, value)
+            }
+
+            fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                this.additionalProperties.putAll(additionalProperties)
+            }
+
+            fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+
+            fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                keys.forEach(::removeAdditionalProperty)
+            }
+
+            /**
+             * Returns an immutable instance of [InvoicingProviderConfiguration].
+             *
+             * Further updates to this [Builder] will not mutate the returned instance.
+             */
+            fun build(): InvoicingProviderConfiguration =
+                InvoicingProviderConfiguration(
+                    (invoicingProviders ?: JsonMissing.of()).map { it.toImmutable() },
+                    additionalProperties.toMutableMap(),
+                )
+        }
+
+        private var validated: Boolean = false
+
+        /**
+         * Validates that the types of all values in this object match their expected types
+         * recursively.
+         *
+         * This method is _not_ forwards compatible with new types from the API for existing fields.
+         *
+         * @throws OrbInvalidDataException if any value type in this object doesn't match its
+         *   expected type.
+         */
+        fun validate(): InvoicingProviderConfiguration = apply {
+            if (validated) {
+                return@apply
+            }
+
+            invoicingProviders().ifPresent { it.forEach { it.validate() } }
+            validated = true
+        }
+
+        fun isValid(): Boolean =
+            try {
+                validate()
+                true
+            } catch (e: OrbInvalidDataException) {
+                false
+            }
+
+        /**
+         * Returns a score indicating how many valid values are contained in this object
+         * recursively.
+         *
+         * Used for best match union deserialization.
+         */
+        @JvmSynthetic
+        internal fun validity(): Int =
+            (invoicingProviders.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0)
+
+        /**
+         * Settings for one third-party invoicing provider. A setting left null isn't sent, so the
+         * provider's own default applies.
+         */
+        class InvoicingProvider
+        @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+        private constructor(
+            private val providerType: JsonField<ProviderType>,
+            private val customFields: JsonField<List<CustomField>>,
+            private val footer: JsonField<String>,
+            private val paymentMethodTypes: JsonField<List<String>>,
+            private val renderingTemplate: JsonField<String>,
+            private val additionalProperties: MutableMap<String, JsonValue>,
+        ) {
+
+            @JsonCreator
+            private constructor(
+                @JsonProperty("provider_type")
+                @ExcludeMissing
+                providerType: JsonField<ProviderType> = JsonMissing.of(),
+                @JsonProperty("custom_fields")
+                @ExcludeMissing
+                customFields: JsonField<List<CustomField>> = JsonMissing.of(),
+                @JsonProperty("footer")
+                @ExcludeMissing
+                footer: JsonField<String> = JsonMissing.of(),
+                @JsonProperty("payment_method_types")
+                @ExcludeMissing
+                paymentMethodTypes: JsonField<List<String>> = JsonMissing.of(),
+                @JsonProperty("rendering_template")
+                @ExcludeMissing
+                renderingTemplate: JsonField<String> = JsonMissing.of(),
+            ) : this(
+                providerType,
+                customFields,
+                footer,
+                paymentMethodTypes,
+                renderingTemplate,
+                mutableMapOf(),
+            )
+
+            /**
+             * The third-party invoicing provider these settings are for. `stripe` is Stripe
+             * Invoicing.
+             *
+             * @throws OrbInvalidDataException if the JSON field has an unexpected type or is
+             *   unexpectedly missing or null (e.g. if the server responded with an unexpected
+             *   value).
+             */
+            fun providerType(): ProviderType = providerType.getRequired("provider_type")
+
+            /**
+             * Up to 4 name-value pairs shown on the Stripe invoice. When unset, Stripe adds the
+             * Stripe customer's default custom fields; an empty list sends none.
+             *
+             * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the
+             *   server responded with an unexpected value).
+             */
+            fun customFields(): Optional<List<CustomField>> =
+                customFields.getOptional("custom_fields")
+
+            /**
+             * Footer text shown on the Stripe invoice.
+             *
+             * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the
+             *   server responded with an unexpected value).
+             */
+            fun footer(): Optional<String> = footer.getOptional("footer")
+
+            /**
+             * Stripe payment method types offered on the invoice, sent as
+             * `payment_settings.payment_method_types`. Not sent when Stripe charges the invoice
+             * automatically.
+             *
+             * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the
+             *   server responded with an unexpected value).
+             */
+            fun paymentMethodTypes(): Optional<List<String>> =
+                paymentMethodTypes.getOptional("payment_method_types")
+
+            /**
+             * ID of the Stripe invoice rendering template to use, sent as `rendering.template`.
+             *
+             * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the
+             *   server responded with an unexpected value).
+             */
+            fun renderingTemplate(): Optional<String> =
+                renderingTemplate.getOptional("rendering_template")
+
+            /**
+             * Returns the raw JSON value of [providerType].
+             *
+             * Unlike [providerType], this method doesn't throw if the JSON field has an unexpected
+             * type.
+             */
+            @JsonProperty("provider_type")
+            @ExcludeMissing
+            fun _providerType(): JsonField<ProviderType> = providerType
+
+            /**
+             * Returns the raw JSON value of [customFields].
+             *
+             * Unlike [customFields], this method doesn't throw if the JSON field has an unexpected
+             * type.
+             */
+            @JsonProperty("custom_fields")
+            @ExcludeMissing
+            fun _customFields(): JsonField<List<CustomField>> = customFields
+
+            /**
+             * Returns the raw JSON value of [footer].
+             *
+             * Unlike [footer], this method doesn't throw if the JSON field has an unexpected type.
+             */
+            @JsonProperty("footer") @ExcludeMissing fun _footer(): JsonField<String> = footer
+
+            /**
+             * Returns the raw JSON value of [paymentMethodTypes].
+             *
+             * Unlike [paymentMethodTypes], this method doesn't throw if the JSON field has an
+             * unexpected type.
+             */
+            @JsonProperty("payment_method_types")
+            @ExcludeMissing
+            fun _paymentMethodTypes(): JsonField<List<String>> = paymentMethodTypes
+
+            /**
+             * Returns the raw JSON value of [renderingTemplate].
+             *
+             * Unlike [renderingTemplate], this method doesn't throw if the JSON field has an
+             * unexpected type.
+             */
+            @JsonProperty("rendering_template")
+            @ExcludeMissing
+            fun _renderingTemplate(): JsonField<String> = renderingTemplate
+
+            @JsonAnySetter
+            private fun putAdditionalProperty(key: String, value: JsonValue) {
+                additionalProperties.put(key, value)
+            }
+
+            @JsonAnyGetter
+            @ExcludeMissing
+            fun _additionalProperties(): Map<String, JsonValue> =
+                Collections.unmodifiableMap(additionalProperties)
+
+            fun toBuilder() = Builder().from(this)
+
+            companion object {
+
+                /**
+                 * Returns a mutable builder for constructing an instance of [InvoicingProvider].
+                 *
+                 * The following fields are required:
+                 * ```java
+                 * .providerType()
+                 * ```
+                 */
+                @JvmStatic fun builder() = Builder()
+            }
+
+            /** A builder for [InvoicingProvider]. */
+            class Builder internal constructor() {
+
+                private var providerType: JsonField<ProviderType>? = null
+                private var customFields: JsonField<MutableList<CustomField>>? = null
+                private var footer: JsonField<String> = JsonMissing.of()
+                private var paymentMethodTypes: JsonField<MutableList<String>>? = null
+                private var renderingTemplate: JsonField<String> = JsonMissing.of()
+                private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+                @JvmSynthetic
+                internal fun from(invoicingProvider: InvoicingProvider) = apply {
+                    providerType = invoicingProvider.providerType
+                    customFields = invoicingProvider.customFields.map { it.toMutableList() }
+                    footer = invoicingProvider.footer
+                    paymentMethodTypes =
+                        invoicingProvider.paymentMethodTypes.map { it.toMutableList() }
+                    renderingTemplate = invoicingProvider.renderingTemplate
+                    additionalProperties = invoicingProvider.additionalProperties.toMutableMap()
+                }
+
+                /**
+                 * The third-party invoicing provider these settings are for. `stripe` is Stripe
+                 * Invoicing.
+                 */
+                fun providerType(providerType: ProviderType) =
+                    providerType(JsonField.of(providerType))
+
+                /**
+                 * Sets [Builder.providerType] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.providerType] with a well-typed [ProviderType]
+                 * value instead. This method is primarily for setting the field to an undocumented
+                 * or not yet supported value.
+                 */
+                fun providerType(providerType: JsonField<ProviderType>) = apply {
+                    this.providerType = providerType
+                }
+
+                /**
+                 * Up to 4 name-value pairs shown on the Stripe invoice. When unset, Stripe adds the
+                 * Stripe customer's default custom fields; an empty list sends none.
+                 */
+                fun customFields(customFields: List<CustomField>?) =
+                    customFields(JsonField.ofNullable(customFields))
+
+                /** Alias for calling [Builder.customFields] with `customFields.orElse(null)`. */
+                fun customFields(customFields: Optional<List<CustomField>>) =
+                    customFields(customFields.getOrNull())
+
+                /**
+                 * Sets [Builder.customFields] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.customFields] with a well-typed
+                 * `List<CustomField>` value instead. This method is primarily for setting the field
+                 * to an undocumented or not yet supported value.
+                 */
+                fun customFields(customFields: JsonField<List<CustomField>>) = apply {
+                    this.customFields = customFields.map { it.toMutableList() }
+                }
+
+                /**
+                 * Adds a single [CustomField] to [customFields].
+                 *
+                 * @throws IllegalStateException if the field was previously set to a non-list.
+                 */
+                fun addCustomField(customField: CustomField) = apply {
+                    customFields =
+                        (customFields ?: JsonField.of(mutableListOf())).also {
+                            checkKnown("customFields", it).add(customField)
+                        }
+                }
+
+                /** Footer text shown on the Stripe invoice. */
+                fun footer(footer: String?) = footer(JsonField.ofNullable(footer))
+
+                /** Alias for calling [Builder.footer] with `footer.orElse(null)`. */
+                fun footer(footer: Optional<String>) = footer(footer.getOrNull())
+
+                /**
+                 * Sets [Builder.footer] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.footer] with a well-typed [String] value
+                 * instead. This method is primarily for setting the field to an undocumented or not
+                 * yet supported value.
+                 */
+                fun footer(footer: JsonField<String>) = apply { this.footer = footer }
+
+                /**
+                 * Stripe payment method types offered on the invoice, sent as
+                 * `payment_settings.payment_method_types`. Not sent when Stripe charges the invoice
+                 * automatically.
+                 */
+                fun paymentMethodTypes(paymentMethodTypes: List<String>?) =
+                    paymentMethodTypes(JsonField.ofNullable(paymentMethodTypes))
+
+                /**
+                 * Alias for calling [Builder.paymentMethodTypes] with
+                 * `paymentMethodTypes.orElse(null)`.
+                 */
+                fun paymentMethodTypes(paymentMethodTypes: Optional<List<String>>) =
+                    paymentMethodTypes(paymentMethodTypes.getOrNull())
+
+                /**
+                 * Sets [Builder.paymentMethodTypes] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.paymentMethodTypes] with a well-typed
+                 * `List<String>` value instead. This method is primarily for setting the field to
+                 * an undocumented or not yet supported value.
+                 */
+                fun paymentMethodTypes(paymentMethodTypes: JsonField<List<String>>) = apply {
+                    this.paymentMethodTypes = paymentMethodTypes.map { it.toMutableList() }
+                }
+
+                /**
+                 * Adds a single [String] to [paymentMethodTypes].
+                 *
+                 * @throws IllegalStateException if the field was previously set to a non-list.
+                 */
+                fun addPaymentMethodType(paymentMethodType: String) = apply {
+                    paymentMethodTypes =
+                        (paymentMethodTypes ?: JsonField.of(mutableListOf())).also {
+                            checkKnown("paymentMethodTypes", it).add(paymentMethodType)
+                        }
+                }
+
+                /**
+                 * ID of the Stripe invoice rendering template to use, sent as `rendering.template`.
+                 */
+                fun renderingTemplate(renderingTemplate: String?) =
+                    renderingTemplate(JsonField.ofNullable(renderingTemplate))
+
+                /**
+                 * Alias for calling [Builder.renderingTemplate] with
+                 * `renderingTemplate.orElse(null)`.
+                 */
+                fun renderingTemplate(renderingTemplate: Optional<String>) =
+                    renderingTemplate(renderingTemplate.getOrNull())
+
+                /**
+                 * Sets [Builder.renderingTemplate] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.renderingTemplate] with a well-typed [String]
+                 * value instead. This method is primarily for setting the field to an undocumented
+                 * or not yet supported value.
+                 */
+                fun renderingTemplate(renderingTemplate: JsonField<String>) = apply {
+                    this.renderingTemplate = renderingTemplate
+                }
+
+                fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                    this.additionalProperties.clear()
+                    putAllAdditionalProperties(additionalProperties)
+                }
+
+                fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                    additionalProperties.put(key, value)
+                }
+
+                fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) =
+                    apply {
+                        this.additionalProperties.putAll(additionalProperties)
+                    }
+
+                fun removeAdditionalProperty(key: String) = apply {
+                    additionalProperties.remove(key)
+                }
+
+                fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                    keys.forEach(::removeAdditionalProperty)
+                }
+
+                /**
+                 * Returns an immutable instance of [InvoicingProvider].
+                 *
+                 * Further updates to this [Builder] will not mutate the returned instance.
+                 *
+                 * The following fields are required:
+                 * ```java
+                 * .providerType()
+                 * ```
+                 *
+                 * @throws IllegalStateException if any required field is unset.
+                 */
+                fun build(): InvoicingProvider =
+                    InvoicingProvider(
+                        checkRequired("providerType", providerType),
+                        (customFields ?: JsonMissing.of()).map { it.toImmutable() },
+                        footer,
+                        (paymentMethodTypes ?: JsonMissing.of()).map { it.toImmutable() },
+                        renderingTemplate,
+                        additionalProperties.toMutableMap(),
+                    )
+            }
+
+            private var validated: Boolean = false
+
+            /**
+             * Validates that the types of all values in this object match their expected types
+             * recursively.
+             *
+             * This method is _not_ forwards compatible with new types from the API for existing
+             * fields.
+             *
+             * @throws OrbInvalidDataException if any value type in this object doesn't match its
+             *   expected type.
+             */
+            fun validate(): InvoicingProvider = apply {
+                if (validated) {
+                    return@apply
+                }
+
+                providerType().validate()
+                customFields().ifPresent { it.forEach { it.validate() } }
+                footer()
+                paymentMethodTypes()
+                renderingTemplate()
+                validated = true
+            }
+
+            fun isValid(): Boolean =
+                try {
+                    validate()
+                    true
+                } catch (e: OrbInvalidDataException) {
+                    false
+                }
+
+            /**
+             * Returns a score indicating how many valid values are contained in this object
+             * recursively.
+             *
+             * Used for best match union deserialization.
+             */
+            @JvmSynthetic
+            internal fun validity(): Int =
+                (providerType.asKnown().getOrNull()?.validity() ?: 0) +
+                    (customFields.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
+                    (if (footer.asKnown().isPresent) 1 else 0) +
+                    (paymentMethodTypes.asKnown().getOrNull()?.size ?: 0) +
+                    (if (renderingTemplate.asKnown().isPresent) 1 else 0)
+
+            /**
+             * The third-party invoicing provider these settings are for. `stripe` is Stripe
+             * Invoicing.
+             */
+            class ProviderType
+            @JsonCreator
+            private constructor(private val value: JsonField<String>) : Enum {
+
+                /**
+                 * Returns this class instance's raw value.
+                 *
+                 * This is usually only useful if this instance was deserialized from data that
+                 * doesn't match any known member, and you want to know that value. For example, if
+                 * the SDK is on an older version than the API, then the API may respond with new
+                 * members that the SDK is unaware of.
+                 */
+                @com.fasterxml.jackson.annotation.JsonValue fun _value(): JsonField<String> = value
+
+                companion object {
+
+                    @JvmField val STRIPE = of("stripe")
+
+                    @JvmStatic fun of(value: String) = ProviderType(JsonField.of(value))
+                }
+
+                /** An enum containing [ProviderType]'s known values. */
+                enum class Known {
+                    STRIPE
+                }
+
+                /**
+                 * An enum containing [ProviderType]'s known values, as well as an [_UNKNOWN]
+                 * member.
+                 *
+                 * An instance of [ProviderType] can contain an unknown value in a couple of cases:
+                 * - It was deserialized from data that doesn't match any known member. For example,
+                 *   if the SDK is on an older version than the API, then the API may respond with
+                 *   new members that the SDK is unaware of.
+                 * - It was constructed with an arbitrary value using the [of] method.
+                 */
+                enum class Value {
+                    STRIPE,
+                    /**
+                     * An enum member indicating that [ProviderType] was instantiated with an
+                     * unknown value.
+                     */
+                    _UNKNOWN,
+                }
+
+                /**
+                 * Returns an enum member corresponding to this class instance's value, or
+                 * [Value._UNKNOWN] if the class was instantiated with an unknown value.
+                 *
+                 * Use the [known] method instead if you're certain the value is always known or if
+                 * you want to throw for the unknown case.
+                 */
+                fun value(): Value =
+                    when (this) {
+                        STRIPE -> Value.STRIPE
+                        else -> Value._UNKNOWN
+                    }
+
+                /**
+                 * Returns an enum member corresponding to this class instance's value.
+                 *
+                 * Use the [value] method instead if you're uncertain the value is always known and
+                 * don't want to throw for the unknown case.
+                 *
+                 * @throws OrbInvalidDataException if this class instance's value is a not a known
+                 *   member.
+                 */
+                fun known(): Known =
+                    when (this) {
+                        STRIPE -> Known.STRIPE
+                        else -> throw OrbInvalidDataException("Unknown ProviderType: $value")
+                    }
+
+                /**
+                 * Returns this class instance's primitive wire representation.
+                 *
+                 * This differs from the [toString] method because that method is primarily for
+                 * debugging and generally doesn't throw.
+                 *
+                 * @throws OrbInvalidDataException if this class instance's value does not have the
+                 *   expected primitive type.
+                 */
+                fun asString(): String =
+                    _value().asString().orElseThrow {
+                        OrbInvalidDataException("Value is not a String")
+                    }
+
+                private var validated: Boolean = false
+
+                /**
+                 * Validates that the types of all values in this object match their expected types
+                 * recursively.
+                 *
+                 * This method is _not_ forwards compatible with new types from the API for existing
+                 * fields.
+                 *
+                 * @throws OrbInvalidDataException if any value type in this object doesn't match
+                 *   its expected type.
+                 */
+                fun validate(): ProviderType = apply {
+                    if (validated) {
+                        return@apply
+                    }
+
+                    known()
+                    validated = true
+                }
+
+                fun isValid(): Boolean =
+                    try {
+                        validate()
+                        true
+                    } catch (e: OrbInvalidDataException) {
+                        false
+                    }
+
+                /**
+                 * Returns a score indicating how many valid values are contained in this object
+                 * recursively.
+                 *
+                 * Used for best match union deserialization.
+                 */
+                @JvmSynthetic internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+                override fun equals(other: Any?): Boolean {
+                    if (this === other) {
+                        return true
+                    }
+
+                    return other is ProviderType && value == other.value
+                }
+
+                override fun hashCode() = value.hashCode()
+
+                override fun toString() = value.toString()
+            }
+
+            class CustomField
+            @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+            private constructor(
+                private val name: JsonField<String>,
+                private val value: JsonField<String>,
+                private val additionalProperties: MutableMap<String, JsonValue>,
+            ) {
+
+                @JsonCreator
+                private constructor(
+                    @JsonProperty("name")
+                    @ExcludeMissing
+                    name: JsonField<String> = JsonMissing.of(),
+                    @JsonProperty("value")
+                    @ExcludeMissing
+                    value: JsonField<String> = JsonMissing.of(),
+                ) : this(name, value, mutableMapOf())
+
+                /**
+                 * The custom field's label, up to 40 characters.
+                 *
+                 * @throws OrbInvalidDataException if the JSON field has an unexpected type or is
+                 *   unexpectedly missing or null (e.g. if the server responded with an unexpected
+                 *   value).
+                 */
+                fun name(): String = name.getRequired("name")
+
+                /**
+                 * The custom field's value, up to 140 characters.
+                 *
+                 * @throws OrbInvalidDataException if the JSON field has an unexpected type or is
+                 *   unexpectedly missing or null (e.g. if the server responded with an unexpected
+                 *   value).
+                 */
+                fun value(): String = value.getRequired("value")
+
+                /**
+                 * Returns the raw JSON value of [name].
+                 *
+                 * Unlike [name], this method doesn't throw if the JSON field has an unexpected
+                 * type.
+                 */
+                @JsonProperty("name") @ExcludeMissing fun _name(): JsonField<String> = name
+
+                /**
+                 * Returns the raw JSON value of [value].
+                 *
+                 * Unlike [value], this method doesn't throw if the JSON field has an unexpected
+                 * type.
+                 */
+                @JsonProperty("value") @ExcludeMissing fun _value(): JsonField<String> = value
+
+                @JsonAnySetter
+                private fun putAdditionalProperty(key: String, value: JsonValue) {
+                    additionalProperties.put(key, value)
+                }
+
+                @JsonAnyGetter
+                @ExcludeMissing
+                fun _additionalProperties(): Map<String, JsonValue> =
+                    Collections.unmodifiableMap(additionalProperties)
+
+                fun toBuilder() = Builder().from(this)
+
+                companion object {
+
+                    /**
+                     * Returns a mutable builder for constructing an instance of [CustomField].
+                     *
+                     * The following fields are required:
+                     * ```java
+                     * .name()
+                     * .value()
+                     * ```
+                     */
+                    @JvmStatic fun builder() = Builder()
+                }
+
+                /** A builder for [CustomField]. */
+                class Builder internal constructor() {
+
+                    private var name: JsonField<String>? = null
+                    private var value: JsonField<String>? = null
+                    private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+                    @JvmSynthetic
+                    internal fun from(customField: CustomField) = apply {
+                        name = customField.name
+                        value = customField.value
+                        additionalProperties = customField.additionalProperties.toMutableMap()
+                    }
+
+                    /** The custom field's label, up to 40 characters. */
+                    fun name(name: String) = name(JsonField.of(name))
+
+                    /**
+                     * Sets [Builder.name] to an arbitrary JSON value.
+                     *
+                     * You should usually call [Builder.name] with a well-typed [String] value
+                     * instead. This method is primarily for setting the field to an undocumented or
+                     * not yet supported value.
+                     */
+                    fun name(name: JsonField<String>) = apply { this.name = name }
+
+                    /** The custom field's value, up to 140 characters. */
+                    fun value(value: String) = value(JsonField.of(value))
+
+                    /**
+                     * Sets [Builder.value] to an arbitrary JSON value.
+                     *
+                     * You should usually call [Builder.value] with a well-typed [String] value
+                     * instead. This method is primarily for setting the field to an undocumented or
+                     * not yet supported value.
+                     */
+                    fun value(value: JsonField<String>) = apply { this.value = value }
+
+                    fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                        this.additionalProperties.clear()
+                        putAllAdditionalProperties(additionalProperties)
+                    }
+
+                    fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                        additionalProperties.put(key, value)
+                    }
+
+                    fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) =
+                        apply {
+                            this.additionalProperties.putAll(additionalProperties)
+                        }
+
+                    fun removeAdditionalProperty(key: String) = apply {
+                        additionalProperties.remove(key)
+                    }
+
+                    fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                        keys.forEach(::removeAdditionalProperty)
+                    }
+
+                    /**
+                     * Returns an immutable instance of [CustomField].
+                     *
+                     * Further updates to this [Builder] will not mutate the returned instance.
+                     *
+                     * The following fields are required:
+                     * ```java
+                     * .name()
+                     * .value()
+                     * ```
+                     *
+                     * @throws IllegalStateException if any required field is unset.
+                     */
+                    fun build(): CustomField =
+                        CustomField(
+                            checkRequired("name", name),
+                            checkRequired("value", value),
+                            additionalProperties.toMutableMap(),
+                        )
+                }
+
+                private var validated: Boolean = false
+
+                /**
+                 * Validates that the types of all values in this object match their expected types
+                 * recursively.
+                 *
+                 * This method is _not_ forwards compatible with new types from the API for existing
+                 * fields.
+                 *
+                 * @throws OrbInvalidDataException if any value type in this object doesn't match
+                 *   its expected type.
+                 */
+                fun validate(): CustomField = apply {
+                    if (validated) {
+                        return@apply
+                    }
+
+                    name()
+                    value()
+                    validated = true
+                }
+
+                fun isValid(): Boolean =
+                    try {
+                        validate()
+                        true
+                    } catch (e: OrbInvalidDataException) {
+                        false
+                    }
+
+                /**
+                 * Returns a score indicating how many valid values are contained in this object
+                 * recursively.
+                 *
+                 * Used for best match union deserialization.
+                 */
+                @JvmSynthetic
+                internal fun validity(): Int =
+                    (if (name.asKnown().isPresent) 1 else 0) +
+                        (if (value.asKnown().isPresent) 1 else 0)
+
+                override fun equals(other: Any?): Boolean {
+                    if (this === other) {
+                        return true
+                    }
+
+                    return other is CustomField &&
+                        name == other.name &&
+                        value == other.value &&
+                        additionalProperties == other.additionalProperties
+                }
+
+                private val hashCode: Int by lazy {
+                    Objects.hash(name, value, additionalProperties)
+                }
+
+                override fun hashCode(): Int = hashCode
+
+                override fun toString() =
+                    "CustomField{name=$name, value=$value, additionalProperties=$additionalProperties}"
+            }
+
+            override fun equals(other: Any?): Boolean {
+                if (this === other) {
+                    return true
+                }
+
+                return other is InvoicingProvider &&
+                    providerType == other.providerType &&
+                    customFields == other.customFields &&
+                    footer == other.footer &&
+                    paymentMethodTypes == other.paymentMethodTypes &&
+                    renderingTemplate == other.renderingTemplate &&
+                    additionalProperties == other.additionalProperties
+            }
+
+            private val hashCode: Int by lazy {
+                Objects.hash(
+                    providerType,
+                    customFields,
+                    footer,
+                    paymentMethodTypes,
+                    renderingTemplate,
+                    additionalProperties,
+                )
+            }
+
+            override fun hashCode(): Int = hashCode
+
+            override fun toString() =
+                "InvoicingProvider{providerType=$providerType, customFields=$customFields, footer=$footer, paymentMethodTypes=$paymentMethodTypes, renderingTemplate=$renderingTemplate, additionalProperties=$additionalProperties}"
+        }
+
+        override fun equals(other: Any?): Boolean {
+            if (this === other) {
+                return true
+            }
+
+            return other is InvoicingProviderConfiguration &&
+                invoicingProviders == other.invoicingProviders &&
+                additionalProperties == other.additionalProperties
+        }
+
+        private val hashCode: Int by lazy { Objects.hash(invoicingProviders, additionalProperties) }
+
+        override fun hashCode(): Int = hashCode
+
+        override fun toString() =
+            "InvoicingProviderConfiguration{invoicingProviders=$invoicingProviders, additionalProperties=$additionalProperties}"
     }
 
     /**

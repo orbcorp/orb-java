@@ -49,6 +49,34 @@ internal class CustomerUpdateByExternalIdParamsTest {
                     .parentCustomerId("parent_customer_id")
                     .build()
             )
+            .invoicingProviderConfiguration(
+                CustomerUpdateByExternalIdParams.InvoicingProviderConfiguration.builder()
+                    .addInvoicingProvider(
+                        CustomerUpdateByExternalIdParams.InvoicingProviderConfiguration
+                            .InvoicingProvider
+                            .builder()
+                            .providerType(
+                                CustomerUpdateByExternalIdParams.InvoicingProviderConfiguration
+                                    .InvoicingProvider
+                                    .ProviderType
+                                    .STRIPE
+                            )
+                            .addCustomField(
+                                CustomerUpdateByExternalIdParams.InvoicingProviderConfiguration
+                                    .InvoicingProvider
+                                    .CustomField
+                                    .builder()
+                                    .name("x")
+                                    .value("x")
+                                    .build()
+                            )
+                            .footer("x")
+                            .addPaymentMethodType("string")
+                            .renderingTemplate("x")
+                            .build()
+                    )
+                    .build()
+            )
             .metadata(
                 CustomerUpdateByExternalIdParams.Metadata.builder()
                     .putAdditionalProperty("foo", JsonValue.from("string"))
@@ -160,6 +188,34 @@ internal class CustomerUpdateByExternalIdParamsTest {
                         .parentCustomerId("parent_customer_id")
                         .build()
                 )
+                .invoicingProviderConfiguration(
+                    CustomerUpdateByExternalIdParams.InvoicingProviderConfiguration.builder()
+                        .addInvoicingProvider(
+                            CustomerUpdateByExternalIdParams.InvoicingProviderConfiguration
+                                .InvoicingProvider
+                                .builder()
+                                .providerType(
+                                    CustomerUpdateByExternalIdParams.InvoicingProviderConfiguration
+                                        .InvoicingProvider
+                                        .ProviderType
+                                        .STRIPE
+                                )
+                                .addCustomField(
+                                    CustomerUpdateByExternalIdParams.InvoicingProviderConfiguration
+                                        .InvoicingProvider
+                                        .CustomField
+                                        .builder()
+                                        .name("x")
+                                        .value("x")
+                                        .build()
+                                )
+                                .footer("x")
+                                .addPaymentMethodType("string")
+                                .renderingTemplate("x")
+                                .build()
+                        )
+                        .build()
+                )
                 .metadata(
                     CustomerUpdateByExternalIdParams.Metadata.builder()
                         .putAdditionalProperty("foo", JsonValue.from("string"))
@@ -259,6 +315,35 @@ internal class CustomerUpdateByExternalIdParamsTest {
                 CustomerHierarchyConfig.builder()
                     .addChildCustomerId("string")
                     .parentCustomerId("parent_customer_id")
+                    .build()
+            )
+        assertThat(body.invoicingProviderConfiguration())
+            .contains(
+                CustomerUpdateByExternalIdParams.InvoicingProviderConfiguration.builder()
+                    .addInvoicingProvider(
+                        CustomerUpdateByExternalIdParams.InvoicingProviderConfiguration
+                            .InvoicingProvider
+                            .builder()
+                            .providerType(
+                                CustomerUpdateByExternalIdParams.InvoicingProviderConfiguration
+                                    .InvoicingProvider
+                                    .ProviderType
+                                    .STRIPE
+                            )
+                            .addCustomField(
+                                CustomerUpdateByExternalIdParams.InvoicingProviderConfiguration
+                                    .InvoicingProvider
+                                    .CustomField
+                                    .builder()
+                                    .name("x")
+                                    .value("x")
+                                    .build()
+                            )
+                            .footer("x")
+                            .addPaymentMethodType("string")
+                            .renderingTemplate("x")
+                            .build()
+                    )
                     .build()
             )
         assertThat(body.metadata())

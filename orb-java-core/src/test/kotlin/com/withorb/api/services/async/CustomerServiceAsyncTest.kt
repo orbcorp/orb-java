@@ -71,6 +71,34 @@ internal class CustomerServiceAsyncTest {
                             .parentCustomerId("parent_customer_id")
                             .build()
                     )
+                    .invoicingProviderConfiguration(
+                        CustomerCreateParams.InvoicingProviderConfiguration.builder()
+                            .addInvoicingProvider(
+                                CustomerCreateParams.InvoicingProviderConfiguration
+                                    .InvoicingProvider
+                                    .builder()
+                                    .providerType(
+                                        CustomerCreateParams.InvoicingProviderConfiguration
+                                            .InvoicingProvider
+                                            .ProviderType
+                                            .STRIPE
+                                    )
+                                    .addCustomField(
+                                        CustomerCreateParams.InvoicingProviderConfiguration
+                                            .InvoicingProvider
+                                            .CustomField
+                                            .builder()
+                                            .name("x")
+                                            .value("x")
+                                            .build()
+                                    )
+                                    .footer("x")
+                                    .addPaymentMethodType("string")
+                                    .renderingTemplate("x")
+                                    .build()
+                            )
+                            .build()
+                    )
                     .metadata(
                         CustomerCreateParams.Metadata.builder()
                             .putAdditionalProperty("foo", JsonValue.from("string"))
@@ -183,6 +211,34 @@ internal class CustomerServiceAsyncTest {
                         CustomerHierarchyConfig.builder()
                             .addChildCustomerId("string")
                             .parentCustomerId("parent_customer_id")
+                            .build()
+                    )
+                    .invoicingProviderConfiguration(
+                        CustomerUpdateParams.InvoicingProviderConfiguration.builder()
+                            .addInvoicingProvider(
+                                CustomerUpdateParams.InvoicingProviderConfiguration
+                                    .InvoicingProvider
+                                    .builder()
+                                    .providerType(
+                                        CustomerUpdateParams.InvoicingProviderConfiguration
+                                            .InvoicingProvider
+                                            .ProviderType
+                                            .STRIPE
+                                    )
+                                    .addCustomField(
+                                        CustomerUpdateParams.InvoicingProviderConfiguration
+                                            .InvoicingProvider
+                                            .CustomField
+                                            .builder()
+                                            .name("x")
+                                            .value("x")
+                                            .build()
+                                    )
+                                    .footer("x")
+                                    .addPaymentMethodType("string")
+                                    .renderingTemplate("x")
+                                    .build()
+                            )
                             .build()
                     )
                     .metadata(
@@ -461,6 +517,36 @@ internal class CustomerServiceAsyncTest {
                         CustomerHierarchyConfig.builder()
                             .addChildCustomerId("string")
                             .parentCustomerId("parent_customer_id")
+                            .build()
+                    )
+                    .invoicingProviderConfiguration(
+                        CustomerUpdateByExternalIdParams.InvoicingProviderConfiguration.builder()
+                            .addInvoicingProvider(
+                                CustomerUpdateByExternalIdParams.InvoicingProviderConfiguration
+                                    .InvoicingProvider
+                                    .builder()
+                                    .providerType(
+                                        CustomerUpdateByExternalIdParams
+                                            .InvoicingProviderConfiguration
+                                            .InvoicingProvider
+                                            .ProviderType
+                                            .STRIPE
+                                    )
+                                    .addCustomField(
+                                        CustomerUpdateByExternalIdParams
+                                            .InvoicingProviderConfiguration
+                                            .InvoicingProvider
+                                            .CustomField
+                                            .builder()
+                                            .name("x")
+                                            .value("x")
+                                            .build()
+                                    )
+                                    .footer("x")
+                                    .addPaymentMethodType("string")
+                                    .renderingTemplate("x")
+                                    .build()
+                            )
                             .build()
                     )
                     .metadata(

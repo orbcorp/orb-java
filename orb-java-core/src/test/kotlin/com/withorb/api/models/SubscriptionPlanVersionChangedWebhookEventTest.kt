@@ -188,6 +188,34 @@ internal class SubscriptionPlanVersionChangedWebhookEventTest {
                                         .providerType("provider_type")
                                         .build()
                                 )
+                                .invoicingProviderConfiguration(
+                                    Customer.InvoicingProviderConfiguration.builder()
+                                        .addInvoicingProvider(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .builder()
+                                                .providerType(
+                                                    Customer.InvoicingProviderConfiguration
+                                                        .InvoicingProvider
+                                                        .ProviderType
+                                                        .STRIPE
+                                                )
+                                                .addCustomField(
+                                                    Customer.InvoicingProviderConfiguration
+                                                        .InvoicingProvider
+                                                        .CustomField
+                                                        .builder()
+                                                        .name("x")
+                                                        .value("x")
+                                                        .build()
+                                                )
+                                                .footer("x")
+                                                .addPaymentMethodType("string")
+                                                .renderingTemplate("x")
+                                                .build()
+                                        )
+                                        .build()
+                                )
                                 .paymentConfiguration(
                                     Customer.PaymentConfiguration.builder()
                                         .addPaymentProvider(
@@ -999,6 +1027,33 @@ internal class SubscriptionPlanVersionChangedWebhookEventTest {
                                     .providerType("provider_type")
                                     .build()
                             )
+                            .invoicingProviderConfiguration(
+                                Customer.InvoicingProviderConfiguration.builder()
+                                    .addInvoicingProvider(
+                                        Customer.InvoicingProviderConfiguration.InvoicingProvider
+                                            .builder()
+                                            .providerType(
+                                                Customer.InvoicingProviderConfiguration
+                                                    .InvoicingProvider
+                                                    .ProviderType
+                                                    .STRIPE
+                                            )
+                                            .addCustomField(
+                                                Customer.InvoicingProviderConfiguration
+                                                    .InvoicingProvider
+                                                    .CustomField
+                                                    .builder()
+                                                    .name("x")
+                                                    .value("x")
+                                                    .build()
+                                            )
+                                            .footer("x")
+                                            .addPaymentMethodType("string")
+                                            .renderingTemplate("x")
+                                            .build()
+                                    )
+                                    .build()
+                            )
                             .paymentConfiguration(
                                 Customer.PaymentConfiguration.builder()
                                     .addPaymentProvider(
@@ -1780,6 +1835,34 @@ internal class SubscriptionPlanVersionChangedWebhookEventTest {
                                             Customer.DefaultPaymentMethod.PaymentMethodType.CARD
                                         )
                                         .providerType("provider_type")
+                                        .build()
+                                )
+                                .invoicingProviderConfiguration(
+                                    Customer.InvoicingProviderConfiguration.builder()
+                                        .addInvoicingProvider(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .builder()
+                                                .providerType(
+                                                    Customer.InvoicingProviderConfiguration
+                                                        .InvoicingProvider
+                                                        .ProviderType
+                                                        .STRIPE
+                                                )
+                                                .addCustomField(
+                                                    Customer.InvoicingProviderConfiguration
+                                                        .InvoicingProvider
+                                                        .CustomField
+                                                        .builder()
+                                                        .name("x")
+                                                        .value("x")
+                                                        .build()
+                                                )
+                                                .footer("x")
+                                                .addPaymentMethodType("string")
+                                                .renderingTemplate("x")
+                                                .build()
+                                        )
                                         .build()
                                 )
                                 .paymentConfiguration(
