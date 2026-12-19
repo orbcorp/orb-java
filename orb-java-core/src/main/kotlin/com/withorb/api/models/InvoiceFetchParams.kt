@@ -21,9 +21,10 @@ private constructor(
     fun invoiceId(): Optional<String> = Optional.ofNullable(invoiceId)
 
     /**
-     * Whether to return line items with a quantity of zero. When omitted, Orb returns every line
-     * item. A line item that is grouped as part of a line item minimum is always returned; an
-     * invoice-level minimum does not exempt it.
+     * Whether to return line items with a quantity of zero. When omitted, Orb follows the account's
+     * invoice setting for hiding zero-quantity line items, and returns every line item if that
+     * setting is off. A line item that is grouped as part of a line item minimum is always
+     * returned; an invoice-level minimum does not exempt it.
      */
     fun includeZeroQuantityLineItems(): Optional<Boolean> =
         Optional.ofNullable(includeZeroQuantityLineItems)
@@ -66,9 +67,10 @@ private constructor(
         fun invoiceId(invoiceId: Optional<String>) = invoiceId(invoiceId.getOrNull())
 
         /**
-         * Whether to return line items with a quantity of zero. When omitted, Orb returns every
-         * line item. A line item that is grouped as part of a line item minimum is always returned;
-         * an invoice-level minimum does not exempt it.
+         * Whether to return line items with a quantity of zero. When omitted, Orb follows the
+         * account's invoice setting for hiding zero-quantity line items, and returns every line
+         * item if that setting is off. A line item that is grouped as part of a line item minimum
+         * is always returned; an invoice-level minimum does not exempt it.
          */
         fun includeZeroQuantityLineItems(includeZeroQuantityLineItems: Boolean?) = apply {
             this.includeZeroQuantityLineItems = includeZeroQuantityLineItems

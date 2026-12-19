@@ -22,6 +22,7 @@ internal class InvoiceUpdateParamsTest {
                     .build()
             )
             .netTerms(0L)
+            .taxDate(LocalDate.parse("2026-12-01"))
             .build()
     }
 
@@ -48,6 +49,7 @@ internal class InvoiceUpdateParamsTest {
                         .build()
                 )
                 .netTerms(0L)
+                .taxDate(LocalDate.parse("2026-12-01"))
                 .build()
 
         val body = params._body()
@@ -64,6 +66,7 @@ internal class InvoiceUpdateParamsTest {
                     .build()
             )
         assertThat(body.netTerms()).contains(0L)
+        assertThat(body.taxDate()).contains(LocalDate.parse("2026-12-01"))
     }
 
     @Test

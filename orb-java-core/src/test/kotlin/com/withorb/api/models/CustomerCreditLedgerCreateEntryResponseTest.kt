@@ -6,6 +6,7 @@ import com.fasterxml.jackson.module.kotlin.jacksonTypeRef
 import com.withorb.api.core.JsonValue
 import com.withorb.api.core.jsonMapper
 import com.withorb.api.errors.OrbInvalidDataException
+import java.time.LocalDate
 import java.time.OffsetDateTime
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
@@ -469,6 +470,7 @@ internal class CustomerCreditLedgerCreateEntryResponseTest {
                         .total("8.00")
                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .willAutoIssue(true)
+                        .taxDate(LocalDate.parse("2026-12-01"))
                         .build()
                 )
                 .build()
@@ -952,6 +954,7 @@ internal class CustomerCreditLedgerCreateEntryResponseTest {
                             .total("8.00")
                             .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .willAutoIssue(true)
+                            .taxDate(LocalDate.parse("2026-12-01"))
                             .build()
                     )
                     .build()
