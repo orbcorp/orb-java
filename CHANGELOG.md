@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.68.0](https://github.com/orbcorp/orb-java/compare/v1.67.1...v1.68.0) (2026-12-20)
+
+
+### Features
+
+* **api:** api update ([150a39d](https://github.com/orbcorp/orb-java/commit/150a39db9cf88f51ce1595d30f014fb10fe51e19))
+
 ## [1.67.1](https://github.com/orbcorp/orb-java/compare/v1.67.0...v1.67.1) (2026-12-16)
 
 
