@@ -76,9 +76,6 @@ private constructor(
      * A payment method represents a customer's stored payment instrument held with an external
      * payment provider (such as Adyen or Stripe).
      *
-     * The serialization is intentionally minimal for now; provider-pulled details (e.g. card
-     * display metadata) will be added over time.
-     *
      * @throws OrbInvalidDataException if the JSON field has an unexpected type or is unexpectedly
      *   missing or null (e.g. if the server responded with an unexpected value).
      */
@@ -236,9 +233,6 @@ private constructor(
         /**
          * A payment method represents a customer's stored payment instrument held with an external
          * payment provider (such as Adyen or Stripe).
-         *
-         * The serialization is intentionally minimal for now; provider-pulled details (e.g. card
-         * display metadata) will be added over time.
          */
         fun paymentMethod(paymentMethod: PaymentMethod) = paymentMethod(JsonField.of(paymentMethod))
 
@@ -498,9 +492,6 @@ private constructor(
     /**
      * A payment method represents a customer's stored payment instrument held with an external
      * payment provider (such as Adyen or Stripe).
-     *
-     * The serialization is intentionally minimal for now; provider-pulled details (e.g. card
-     * display metadata) will be added over time.
      */
     class PaymentMethod
     @JsonCreator(mode = JsonCreator.Mode.DISABLED)
