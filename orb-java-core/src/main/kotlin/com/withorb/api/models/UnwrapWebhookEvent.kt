@@ -467,7 +467,11 @@ private constructor(
         Optional<SubscriptionPlanVersionChangeScheduledWebhookEvent> =
         Optional.ofNullable(subscriptionPlanVersionChangeScheduled)
 
-    /** Issued when a subscription plan version has changed. */
+    /**
+     * Issued when a subscription's plan version has changed. A plan migration may move
+     * subscriptions that have no customizations without issuing this event for each one; use
+     * `plan.migration_completed` to learn that such a migration has finished.
+     */
     fun subscriptionPlanVersionChanged(): Optional<SubscriptionPlanVersionChangedWebhookEvent> =
         Optional.ofNullable(subscriptionPlanVersionChanged)
 
@@ -981,7 +985,11 @@ private constructor(
         SubscriptionPlanVersionChangeScheduledWebhookEvent =
         subscriptionPlanVersionChangeScheduled.getOrThrow("subscriptionPlanVersionChangeScheduled")
 
-    /** Issued when a subscription plan version has changed. */
+    /**
+     * Issued when a subscription's plan version has changed. A plan migration may move
+     * subscriptions that have no customizations without issuing this event for each one; use
+     * `plan.migration_completed` to learn that such a migration has finished.
+     */
     fun asSubscriptionPlanVersionChanged(): SubscriptionPlanVersionChangedWebhookEvent =
         subscriptionPlanVersionChanged.getOrThrow("subscriptionPlanVersionChanged")
 
@@ -2866,7 +2874,11 @@ private constructor(
                 subscriptionPlanVersionChangeScheduled = subscriptionPlanVersionChangeScheduled
             )
 
-        /** Issued when a subscription plan version has changed. */
+        /**
+         * Issued when a subscription's plan version has changed. A plan migration may move
+         * subscriptions that have no customizations without issuing this event for each one; use
+         * `plan.migration_completed` to learn that such a migration has finished.
+         */
         @JvmStatic
         fun ofSubscriptionPlanVersionChanged(
             subscriptionPlanVersionChanged: SubscriptionPlanVersionChangedWebhookEvent
@@ -3262,7 +3274,11 @@ private constructor(
                 SubscriptionPlanVersionChangeScheduledWebhookEvent
         ): T
 
-        /** Issued when a subscription plan version has changed. */
+        /**
+         * Issued when a subscription's plan version has changed. A plan migration may move
+         * subscriptions that have no customizations without issuing this event for each one; use
+         * `plan.migration_completed` to learn that such a migration has finished.
+         */
         fun visitSubscriptionPlanVersionChanged(
             subscriptionPlanVersionChanged: SubscriptionPlanVersionChangedWebhookEvent
         ): T
