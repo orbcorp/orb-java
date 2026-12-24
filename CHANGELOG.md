@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.69.0](https://github.com/orbcorp/orb-java/compare/v1.68.0...v1.69.0) (2026-12-24)
+
+
+### Features
+
+* **api:** add payment method create, list, and delete endpoints ([7962655](https://github.com/orbcorp/orb-java/commit/7962655169e976e6322640bf339dc3099d28b198))
+* **api:** api update ([1ef30d5](https://github.com/orbcorp/orb-java/commit/1ef30d51c640bb705f23500db56fee3eb3d1a0c6))
+* **api:** api update ([d7fd112](https://github.com/orbcorp/orb-java/commit/d7fd11215e75efc61b89265c8dd608bd47c35aa8))
+
 ## [1.68.0](https://github.com/orbcorp/orb-java/compare/v1.67.1...v1.68.0) (2026-12-20)
 
 
