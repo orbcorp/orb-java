@@ -1,6 +1,8 @@
 package com.withorb.api.core.http
 
 import org.assertj.core.api.Assertions.assertThat
+import org.assertj.core.api.Assertions.assertThatThrownBy
+import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.EnumSource
 
@@ -106,5 +108,13 @@ internal class HttpRequestTest {
         val actualUrl = testCase.request.url()
 
         assertThat(actualUrl).isEqualTo(testCase.expectedUrl)
+    }
+
+    @Test
+    fun addPathSegments_rejectsDotSegments() {
+        listOf(".", "..").forEach {
+            assertThatThrownBy { HttpRequest.builder().addPathSegments("invoices", it) }
+                .isInstanceOf(IllegalArgumentException::class.java)
+        }
     }
 }

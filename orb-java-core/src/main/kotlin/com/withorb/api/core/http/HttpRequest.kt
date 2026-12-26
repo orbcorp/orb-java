@@ -75,9 +75,12 @@ private constructor(
 
         fun baseUrl(baseUrl: String) = apply { this.baseUrl = baseUrl }
 
-        fun addPathSegment(pathSegment: String) = apply { pathSegments.add(pathSegment) }
+        fun addPathSegment(pathSegment: String) = addPathSegments(pathSegment)
 
         fun addPathSegments(vararg pathSegments: String) = apply {
+            require(pathSegments.none { it == "." || it == ".." }) {
+                "Path segments can't be '.' or '..'"
+            }
             this.pathSegments.addAll(pathSegments)
         }
 
