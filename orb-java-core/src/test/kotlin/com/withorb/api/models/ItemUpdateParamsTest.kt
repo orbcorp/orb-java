@@ -26,7 +26,7 @@ internal class ItemUpdateParamsTest {
                     .putAdditionalProperty("foo", JsonValue.from("string"))
                     .build()
             )
-            .name("name")
+            .name("x")
             .build()
     }
 
@@ -57,7 +57,7 @@ internal class ItemUpdateParamsTest {
                         .putAdditionalProperty("foo", JsonValue.from("string"))
                         .build()
                 )
-                .name("name")
+                .name("x")
                 .build()
 
         val body = params._body()
@@ -77,7 +77,7 @@ internal class ItemUpdateParamsTest {
                     .putAdditionalProperty("foo", JsonValue.from("string"))
                     .build()
             )
-        assertThat(body.name()).contains("name")
+        assertThat(body.name()).contains("x")
     }
 
     @Test

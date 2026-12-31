@@ -18,6 +18,7 @@ internal class CouponListPageResponseTest {
                     Coupon.builder()
                         .id("7iz2yanVjQoBZhyH")
                         .archivedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
+                        .currency("USD")
                         .discount(
                             PercentageDiscount.builder()
                                 .discountType(PercentageDiscount.DiscountType.PERCENTAGE)
@@ -50,6 +51,7 @@ internal class CouponListPageResponseTest {
                 Coupon.builder()
                     .id("7iz2yanVjQoBZhyH")
                     .archivedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
+                    .currency("USD")
                     .discount(
                         PercentageDiscount.builder()
                             .discountType(PercentageDiscount.DiscountType.PERCENTAGE)
@@ -85,6 +87,7 @@ internal class CouponListPageResponseTest {
                     Coupon.builder()
                         .id("7iz2yanVjQoBZhyH")
                         .archivedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
+                        .currency("USD")
                         .discount(
                             PercentageDiscount.builder()
                                 .discountType(PercentageDiscount.DiscountType.PERCENTAGE)

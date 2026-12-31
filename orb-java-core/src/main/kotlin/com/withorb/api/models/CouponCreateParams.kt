@@ -1213,6 +1213,7 @@ private constructor(
         private constructor(
             private val amountDiscount: JsonField<String>,
             private val discountType: JsonValue,
+            private val currency: JsonField<String>,
             private val additionalProperties: MutableMap<String, JsonValue>,
         ) {
 
@@ -1224,7 +1225,10 @@ private constructor(
                 @JsonProperty("discount_type")
                 @ExcludeMissing
                 discountType: JsonValue = JsonMissing.of(),
-            ) : this(amountDiscount, discountType, mutableMapOf())
+                @JsonProperty("currency")
+                @ExcludeMissing
+                currency: JsonField<String> = JsonMissing.of(),
+            ) : this(amountDiscount, discountType, currency, mutableMapOf())
 
             /**
              * @throws OrbInvalidDataException if the JSON field has an unexpected type or is
@@ -1247,6 +1251,15 @@ private constructor(
             fun _discountType(): JsonValue = discountType
 
             /**
+             * An ISO 4217 currency string for the discount amount. The coupon can only be redeemed
+             * on subscriptions invoiced in this currency.
+             *
+             * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the
+             *   server responded with an unexpected value).
+             */
+            fun currency(): Optional<String> = currency.getOptional("currency")
+
+            /**
              * Returns the raw JSON value of [amountDiscount].
              *
              * Unlike [amountDiscount], this method doesn't throw if the JSON field has an
@@ -1255,6 +1268,14 @@ private constructor(
             @JsonProperty("amount_discount")
             @ExcludeMissing
             fun _amountDiscount(): JsonField<String> = amountDiscount
+
+            /**
+             * Returns the raw JSON value of [currency].
+             *
+             * Unlike [currency], this method doesn't throw if the JSON field has an unexpected
+             * type.
+             */
+            @JsonProperty("currency") @ExcludeMissing fun _currency(): JsonField<String> = currency
 
             @JsonAnySetter
             private fun putAdditionalProperty(key: String, value: JsonValue) {
@@ -1286,12 +1307,14 @@ private constructor(
 
                 private var amountDiscount: JsonField<String>? = null
                 private var discountType: JsonValue = JsonValue.from("amount")
+                private var currency: JsonField<String> = JsonMissing.of()
                 private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
                 @JvmSynthetic
                 internal fun from(amount: Amount) = apply {
                     amountDiscount = amount.amountDiscount
                     discountType = amount.discountType
+                    currency = amount.currency
                     additionalProperties = amount.additionalProperties.toMutableMap()
                 }
 
@@ -1324,6 +1347,21 @@ private constructor(
                 fun discountType(discountType: JsonValue) = apply {
                     this.discountType = discountType
                 }
+
+                /**
+                 * An ISO 4217 currency string for the discount amount. The coupon can only be
+                 * redeemed on subscriptions invoiced in this currency.
+                 */
+                fun currency(currency: String) = currency(JsonField.of(currency))
+
+                /**
+                 * Sets [Builder.currency] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.currency] with a well-typed [String] value
+                 * instead. This method is primarily for setting the field to an undocumented or not
+                 * yet supported value.
+                 */
+                fun currency(currency: JsonField<String>) = apply { this.currency = currency }
 
                 fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
                     this.additionalProperties.clear()
@@ -1363,6 +1401,7 @@ private constructor(
                     Amount(
                         checkRequired("amountDiscount", amountDiscount),
                         discountType,
+                        currency,
                         additionalProperties.toMutableMap(),
                     )
             }
@@ -1390,6 +1429,7 @@ private constructor(
                         throw OrbInvalidDataException("'discountType' is invalid, received $it")
                     }
                 }
+                currency()
                 validated = true
             }
 
@@ -1410,7 +1450,8 @@ private constructor(
             @JvmSynthetic
             internal fun validity(): Int =
                 (if (amountDiscount.asKnown().isPresent) 1 else 0) +
-                    discountType.let { if (it == JsonValue.from("amount")) 1 else 0 }
+                    discountType.let { if (it == JsonValue.from("amount")) 1 else 0 } +
+                    (if (currency.asKnown().isPresent) 1 else 0)
 
             override fun equals(other: Any?): Boolean {
                 if (this === other) {
@@ -1420,17 +1461,18 @@ private constructor(
                 return other is Amount &&
                     amountDiscount == other.amountDiscount &&
                     discountType == other.discountType &&
+                    currency == other.currency &&
                     additionalProperties == other.additionalProperties
             }
 
             private val hashCode: Int by lazy {
-                Objects.hash(amountDiscount, discountType, additionalProperties)
+                Objects.hash(amountDiscount, discountType, currency, additionalProperties)
             }
 
             override fun hashCode(): Int = hashCode
 
             override fun toString() =
-                "Amount{amountDiscount=$amountDiscount, discountType=$discountType, additionalProperties=$additionalProperties}"
+                "Amount{amountDiscount=$amountDiscount, discountType=$discountType, currency=$currency, additionalProperties=$additionalProperties}"
         }
     }
 

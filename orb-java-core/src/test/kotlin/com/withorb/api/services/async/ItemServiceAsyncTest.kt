@@ -64,7 +64,7 @@ internal class ItemServiceAsyncTest {
                             .putAdditionalProperty("foo", JsonValue.from("string"))
                             .build()
                     )
-                    .name("name")
+                    .name("x")
                     .build()
             )
 

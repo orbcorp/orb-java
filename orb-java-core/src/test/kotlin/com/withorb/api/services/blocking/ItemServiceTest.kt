@@ -63,7 +63,7 @@ internal class ItemServiceTest {
                             .putAdditionalProperty("foo", JsonValue.from("string"))
                             .build()
                     )
-                    .name("name")
+                    .name("x")
                     .build()
             )
 

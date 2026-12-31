@@ -16,6 +16,7 @@ internal class CouponTest {
             Coupon.builder()
                 .id("7iz2yanVjQoBZhyH")
                 .archivedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
+                .currency("USD")
                 .discount(
                     PercentageDiscount.builder()
                         .discountType(PercentageDiscount.DiscountType.PERCENTAGE)
@@ -40,6 +41,7 @@ internal class CouponTest {
 
         assertThat(coupon.id()).isEqualTo("7iz2yanVjQoBZhyH")
         assertThat(coupon.archivedAt()).contains(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
+        assertThat(coupon.currency()).contains("USD")
         assertThat(coupon.discount())
             .isEqualTo(
                 Coupon.Discount.ofPercentage(
@@ -72,6 +74,7 @@ internal class CouponTest {
             Coupon.builder()
                 .id("7iz2yanVjQoBZhyH")
                 .archivedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
+                .currency("USD")
                 .discount(
                     PercentageDiscount.builder()
                         .discountType(PercentageDiscount.DiscountType.PERCENTAGE)
